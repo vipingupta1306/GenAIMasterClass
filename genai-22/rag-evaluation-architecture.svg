@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1033"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity="0.08"/></pattern>
+<radialGradient id="vig" cx="0.5" cy="0.5" r="0.78"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9d1ff"/></marker>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+<text x="50" y="62" fill="#fff" font-size="36" font-weight="700">Evaluating RAG: follow one question through the pipeline</text>
+<text x="50" y="96" fill="#aab3ff" font-size="20">Gen AI Masterclass Ep 22 · @DecodeWithVipin1306 · code: rag_evaluation.py</text>
+
+<g filter="url(#glow)"><rect x="50" y="125" width="270" height="78" rx="16" fill="#1b1f4d" stroke="#ffb454" stroke-width="3"/></g>
+<text x="185.0" y="160" fill="#ffb454" font-size="24" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">golden.jsonl</text>
+<text x="185.0" y="188" fill="#c9d1ff" font-size="16" text-anchor="middle">test fixtures</text>
+<g filter="url(#glow)"><rect x="365" y="125" width="270" height="78" rx="16" fill="#1b1f4d" stroke="#5cc8ff" stroke-width="3"/></g>
+<text x="500.0" y="160" fill="#5cc8ff" font-size="24" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">retrieve()</text>
+<text x="500.0" y="188" fill="#c9d1ff" font-size="16" text-anchor="middle">pgvector · top-5</text>
+<g filter="url(#glow)"><rect x="680" y="125" width="270" height="78" rx="16" fill="#1b1f4d" stroke="#a685ff" stroke-width="3"/></g>
+<text x="815.0" y="160" fill="#a685ff" font-size="24" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">generate()</text>
+<text x="815.0" y="188" fill="#c9d1ff" font-size="16" text-anchor="middle">gpt-4o-mini</text>
+<g filter="url(#glow)"><rect x="995" y="125" width="270" height="78" rx="16" fill="#1b1f4d" stroke="#ff8fd0" stroke-width="3"/></g>
+<text x="1130.0" y="160" fill="#ff8fd0" font-size="24" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">judge()</text>
+<text x="1130.0" y="188" fill="#c9d1ff" font-size="16" text-anchor="middle">gpt-4o · temp 0</text>
+<g filter="url(#glow)"><rect x="1310" y="125" width="270" height="78" rx="16" fill="#1b1f4d" stroke="#3ee08f" stroke-width="3"/></g>
+<text x="1445.0" y="160" fill="#3ee08f" font-size="24" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">evaluate() → CI</text>
+<text x="1445.0" y="188" fill="#c9d1ff" font-size="16" text-anchor="middle">report + gate</text>
+<path d="M323 164H360" stroke="#c9d1ff" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M638 164H675" stroke="#c9d1ff" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M953 164H990" stroke="#c9d1ff" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M1268 164H1305" stroke="#c9d1ff" stroke-width="3" marker-end="url(#ar)"/>
+<text x="342.5" y="150" fill="#8f98d9" font-size="12" text-anchor="middle"></text>
+<text x="657.5" y="150" fill="#8f98d9" font-size="12" text-anchor="middle"></text>
+<text x="972.5" y="150" fill="#8f98d9" font-size="12" text-anchor="middle"></text>
+<text x="1287.5" y="150" fill="#8f98d9" font-size="12" text-anchor="middle"></text>
+<rect x="50" y="240" width="270" height="400" rx="14" fill="#0a0c24" stroke="#ffb454" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="50" y="240" width="270" height="34" rx="14" fill="#ffb454" fill-opacity="0.18"/>
+<circle cx="66" cy="257" r="5" fill="#ff6b6b"/><circle cx="82" cy="257" r="5" fill="#ffd166"/><circle cx="98" cy="257" r="5" fill="#3ee08f"/>
+<text x="114" y="263" fill="#ffb454" font-size="16" font-weight="700">one test case</text>
+<path d="M185.0 205V236" stroke="#ffb454" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="64" y="302" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">{&quot;q&quot;: &quot;Science में practical</text>
+<text x="64" y="329" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">  और theory के marks?&quot;,</text>
+<text x="64" y="356" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> &quot;relevant_ids&quot;: [</text>
+<text x="64" y="383" fill="#ffd28a" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">   &quot;circ-p2-3&quot;,</text>
+<text x="64" y="410" fill="#ffd28a" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">   &quot;circ-p2-4&quot;],</text>
+<text x="64" y="437" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> &quot;must_say&quot;: [&quot;40&quot;, &quot;60&quot;]}</text>
+<text x="64" y="491" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">{&quot;q&quot;: &quot;Hostel fee?&quot;,</text>
+<text x="64" y="518" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> &quot;relevant_ids&quot;: []}</text>
+<text x="64" y="545" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">  → expect &quot;नहीं मिला&quot;</text>
+<text x="64" y="599" fill="#aab3ff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">40 real questions,</text>
+<text x="64" y="626" fill="#aab3ff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">10-20% not in docs</text>
+<rect x="365" y="240" width="270" height="400" rx="14" fill="#0a0c24" stroke="#5cc8ff" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="365" y="240" width="270" height="34" rx="14" fill="#5cc8ff" fill-opacity="0.18"/>
+<circle cx="381" cy="257" r="5" fill="#ff6b6b"/><circle cx="397" cy="257" r="5" fill="#ffd166"/><circle cx="413" cy="257" r="5" fill="#3ee08f"/>
+<text x="429" y="263" fill="#5cc8ff" font-size="16" font-weight="700">what search returned</text>
+<path d="M500.0 205V236" stroke="#5cc8ff" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="379" y="302" fill="#8f98d9" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">rank chunk_id    score</text>
+<text x="379" y="329" fill="#3ee08f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">1    circ-p2-3   0.82 ✓</text>
+<text x="379" y="356" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">2    syllabus-1  0.74</text>
+<text x="379" y="383" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">3    fees-p1-1   0.70</text>
+<text x="379" y="410" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">4    date-p1-2   0.66</text>
+<text x="379" y="437" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">5    circ24-p1   0.61</text>
+<text x="379" y="464" fill="#4a4f8a" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">─────────────────────</text>
+<text x="379" y="491" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">7    circ-p2-4   0.55 ✗</text>
+<text x="379" y="518" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">     (needed, missed)</text>
+<text x="379" y="572" fill="#aab3ff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">ids → retrieval metrics</text>
+<text x="379" y="599" fill="#aab3ff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">context → generate()</text>
+<rect x="680" y="240" width="270" height="400" rx="14" fill="#0a0c24" stroke="#a685ff" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="680" y="240" width="270" height="34" rx="14" fill="#a685ff" fill-opacity="0.18"/>
+<circle cx="696" cy="257" r="5" fill="#ff6b6b"/><circle cx="712" cy="257" r="5" fill="#ffd166"/><circle cx="728" cy="257" r="5" fill="#3ee08f"/>
+<text x="744" y="263" fill="#a685ff" font-size="16" font-weight="700">what the LLM answered</text>
+<path d="M815.0 205V236" stroke="#a685ff" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="694" y="302" fill="#8f98d9" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">context: [1] … [5]</text>
+<text x="694" y="329" fill="#8f98d9" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">(theory chunk missing)</text>
+<text x="694" y="383" fill="#3ee08f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;Practical के 40 अंक [1]</text>
+<text x="694" y="410" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> और theory के 70 अंक।&quot;</text>
+<text x="694" y="464" fill="#3ee08f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">40 → in context ✓</text>
+<text x="694" y="491" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">70 → not in context ✗</text>
+<text x="694" y="518" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">   (model memory)</text>
+<text x="694" y="572" fill="#aab3ff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">answer + context</text>
+<text x="694" y="599" fill="#aab3ff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">  → judge()</text>
+<rect x="995" y="240" width="270" height="400" rx="14" fill="#0a0c24" stroke="#ff8fd0" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="995" y="240" width="270" height="34" rx="14" fill="#ff8fd0" fill-opacity="0.18"/>
+<circle cx="1011" cy="257" r="5" fill="#ff6b6b"/><circle cx="1027" cy="257" r="5" fill="#ffd166"/><circle cx="1043" cy="257" r="5" fill="#3ee08f"/>
+<text x="1059" y="263" fill="#ff8fd0" font-size="16" font-weight="700">judge JSON (Pydantic)</text>
+<path d="M1130.0 205V236" stroke="#ff8fd0" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="1009" y="302" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">{&quot;claims&quot;: [</text>
+<text x="1009" y="329" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> {&quot;claim&quot;: &quot;practical 40&quot;,</text>
+<text x="1009" y="356" fill="#c9d1ff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">  &quot;reason&quot;: &quot;[1] says 40&quot;,</text>
+<text x="1009" y="383" fill="#3ee08f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">  &quot;supported&quot;: true},</text>
+<text x="1009" y="410" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> {&quot;claim&quot;: &quot;theory 70&quot;,</text>
+<text x="1009" y="437" fill="#c9d1ff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">  &quot;reason&quot;: &quot;not in ctx&quot;,</text>
+<text x="1009" y="464" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">  &quot;supported&quot;: false}]}</text>
+<text x="1009" y="518" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">{&quot;reason&quot;: &quot;asks marks,</text>
+<text x="1009" y="545" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">  gives marks&quot;,</text>
+<text x="1009" y="572" fill="#3ee08f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> &quot;answers_question&quot;: true}</text>
+<rect x="1310" y="240" width="270" height="400" rx="14" fill="#0a0c24" stroke="#3ee08f" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="1310" y="240" width="270" height="34" rx="14" fill="#3ee08f" fill-opacity="0.18"/>
+<circle cx="1326" cy="257" r="5" fill="#ff6b6b"/><circle cx="1342" cy="257" r="5" fill="#ffd166"/><circle cx="1358" cy="257" r="5" fill="#3ee08f"/>
+<text x="1374" y="263" fill="#3ee08f" font-size="16" font-weight="700">report + CI log</text>
+<path d="M1445.0 205V236" stroke="#3ee08f" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="1324" y="302" fill="#8f98d9" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">metric     main  PR#42</text>
+<text x="1324" y="329" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">hit@5      0.85  0.95</text>
+<text x="1324" y="356" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">recall@5   0.70  0.88</text>
+<text x="1324" y="383" fill="#ffd28a" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">faith      0.81  0.83</text>
+<text x="1324" y="410" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">relevance  0.88  0.90</text>
+<text x="1324" y="437" fill="#e9ecff" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">refused    0.80  0.90</text>
+<text x="1324" y="491" fill="#8f98d9" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">$ python rag_evaluation.py</text>
+<text x="1324" y="518" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">AssertionError:</text>
+<text x="1324" y="545" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> faithfulness 0.83</text>
+<text x="1324" y="572" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"> &lt; 0.90</text>
+<text x="1324" y="599" fill="#ff8fa3" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">✗ merge blocked</text>
+<g filter="url(#glow)"><rect x="50" y="690" width="585" height="210" rx="18" fill="#141838" stroke="#5cc8ff" stroke-width="3"/></g>
+<text x="70" y="726" fill="#5cc8ff" font-size="22" font-weight="700">Retrieval metrics  (ids vs relevant_ids)</text>
+<text x="70" y="764" fill="#e9ecff" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">found       = [circ-p2-3]</text>
+<text x="70" y="794" fill="#3ee08f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">hit@5       = 1          ✓ at least one right chunk</text>
+<text x="70" y="824" fill="#e9ecff" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">precision@5 = 1/5 = 0.2    useful share of top 5</text>
+<text x="70" y="854" fill="#ff8fa3" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">recall@5    = 1/2 = 0.5  ✗ theory chunk missed</text>
+<text x="70" y="884" fill="#e9ecff" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">rr          = 1/1 = 1.0    MRR = mean over all q</text>
+<g filter="url(#glow)"><rect x="680" y="690" width="585" height="210" rx="18" fill="#141838" stroke="#a685ff" stroke-width="3"/></g>
+<text x="700" y="726" fill="#a685ff" font-size="22" font-weight="700">Answer metrics  (LLM-as-judge)</text>
+<text x="700" y="764" fill="#e9ecff" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">faithfulness = supported / claims</text>
+<text x="700" y="794" fill="#ff8fa3" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">             = 1 / 2 = 0.5   ✗ &quot;70&quot; made up</text>
+<text x="700" y="824" fill="#3ee08f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">relevance    = answers_question = 1   ✓</text>
+<text x="700" y="854" fill="#c9d1ff" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">judge: binary · temperature 0 · schema</text>
+<text x="700" y="884" fill="#c9d1ff" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">reason first · other model · 90% vs humans</text>
+<path d="M342 640V686" stroke="#5cc8ff" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M500 640V686" stroke="#5cc8ff" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M815 640V686" stroke="#a685ff" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M1130 640V686" stroke="#ff8fd0" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M1265 795H1440V646" stroke="#3ee08f" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<text x="1300" y="760" fill="#3ee08f" font-size="15">mean of every</text><text x="1300" y="780" fill="#3ee08f" font-size="15">metric, 40 rows</text>
+<text x="1310" y="850" fill="#c9d1ff" font-size="15">same probes everywhere:</text><text x="1310" y="872" fill="#c9d1ff" font-size="15">RAGAS · DeepEval</text>
+<text x="50" y="960" fill="#8f98d9" font-size="17">Diagnosis from this one test case: search missed a chunk (recall 0.5) → model filled the gap from memory (faithfulness 0.5). Hit rate alone said "all good".</text>
+<rect width="1600" height="1000" fill="url(#vig)"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphZjFjNGIyOS0yY2NlLTRkZDgtYTM2OC1mMDMwMWMyMTkwMjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaM8ToBf4iZegzv3/hb2yZRwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplYjg2MjM0MC0yMWY5LTQ0YTMtYjI3MS1kNjM5ZGU5NTMwZjZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNovyikUVt/1tzq4x25gCuUBQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggctn5qHnP4jIYdKYzNqkwfqZP38FM+c8oZOy4Db6ebhmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPgJa4oAQJcHb6Qs/vGI4iUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINAZm8MtrD2nSLpCm975tpcjioEP8HuBGka4xT/daSY0ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUSpZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFmMWM0YjI5LTJjY2UtNGRkOC1hMzY4LWYwMzAxYzIxOTAyMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM1ZTQ5ZDJkLTMxMzMtNGI3Yy1hNGViLWE0MmM1NDczY2Q3NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBy2fmoec/iMhh0pjM2qTB+pk/fwUz5zyhk7LgNvp5uGaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggqobHVTCw4mb1J11BVoe6OpJmaaaOsjL7wPyRIwgT+0SiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggp40awwv2XZrAvRZ/UVdGgMsHxkwKSI4hyEtec0z70o90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNRwxfhjVI3n3Y0bWuoVHWpwwgrKS0uhAOrosA0o1JO4MFUqAa/PX5wrcHZlQaRkPTO4PzJWOaRmNtH0DWo2yvk=</c2pa:manifest></metadata></svg>
