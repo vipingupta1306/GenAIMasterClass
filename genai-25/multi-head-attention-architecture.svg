@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, Segoe UI, Arial, 'Noto Sans Devanagari', Nirmala UI, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="0.55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity="0.08"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+    <style>
+      .mono{font-family:Consolas,'JetBrains Mono','Noto Sans Devanagari', monospace}
+      .h{font-size:22px;font-weight:700}
+      .t{font-size:16px;fill:#e0e7ff}
+      .s{font-size:14px;fill:#c7d2fe}
+      .c{font-size:13px;fill:#e5e7eb;font-family:Consolas,'JetBrains Mono','Noto Sans Devanagari', monospace}
+      .badge{font-size:13px;fill:#0b1030;font-family:Consolas,monospace;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+  <text x="50" y="62" fill="#f5f3ff" font-size="34" font-weight="700">Multi-head attention: split → heads in parallel → concat → W_O</text>
+  <text x="50" y="92" fill="#a5b4fc" font-size="18">Gen AI Masterclass Ep 25 · code: genai-25/multi_head_attention.py · d_model 512, 8 heads, d_head 64 · @DecodeWithVipin1306</text>
+  <rect x="40" y="115" width="1520" height="400" rx="18" fill="#0f2a2c" fill-opacity="0.55" stroke="#5eead4" stroke-width="2"/>
+  <text x="62" y="150" class="h" fill="#5eead4">1 · Tensor flow through one multi-head attention layer</text>
+
+<text x="62" y="186" class="s">input x (6 tokens)</text>
+<rect x="62" y="196" width="130" height="18" rx="4" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8"/>
+<rect x="62" y="218" width="130" height="18" rx="4" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8"/>
+<rect x="62" y="240" width="130" height="18" rx="4" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8"/>
+<rect x="62" y="262" width="130" height="18" rx="4" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8"/>
+<rect x="62" y="284" width="130" height="18" rx="4" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8"/>
+<rect x="62" y="306" width="130" height="18" rx="4" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8"/>
+<text x="70" y="210" class="c">Ram</text>
+<text x="70" y="232" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">ने</tspan></text>
+<text x="70" y="254" class="c">Shyam</text>
+<text x="70" y="276" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">को</tspan></text>
+<text x="70" y="298" class="c">letter</text>
+<text x="70" y="320" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">लिखा</tspan></text>
+<rect x="62" y="336" width="115" height="24" rx="12" fill="#5eead4"/><text x="70" y="353" class="badge">[1, 6, 512]</text>
+<line x1="196" y1="260" x2="232" y2="260" stroke="#5eead4" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="236" y="190" width="190" height="140" rx="12" fill="#111827" stroke="#818cf8" stroke-width="2"/>
+<text x="248" y="216" class="t" font-weight="700">W_Q · W_K · W_V</text>
+<text x="248" y="240" class="c">3 × Linear(512,512)</text>
+<text x="248" y="260" class="c">q, k, v</text>
+<text x="248" y="280" class="c">each [1, 6, 512]</text>
+<line x1="428" y1="260" x2="462" y2="260" stroke="#5eead4" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="466" y="190" width="250" height="140" rx="12" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+<text x="478" y="216" class="t" font-weight="700">split into heads</text>
+<text x="478" y="240" class="c">view(B,T,8,64)</text>
+<text x="478" y="260" class="c">.transpose(1, 2)</text>
+<text x="478" y="280" class="c">d_head = 512 // 8</text>
+<rect x="486" y="336" width="133" height="24" rx="12" fill="#5eead4"/><text x="494" y="353" class="badge">[1, 8, 6, 64]</text>
+<line x1="718" y1="260" x2="752" y2="260" stroke="#5eead4" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="756" y="186" class="s">8 heads, ONE batched matmul</text>
+<rect x="756" y="196" width="200" height="90" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+<rect x="764" y="204" width="200" height="90" rx="8" fill="#111827" stroke="#818cf8" stroke-width="2"/>
+<rect x="772" y="212" width="200" height="90" rx="8" fill="#111827" stroke="#4ade80" stroke-width="2"/>
+<rect x="780" y="220" width="200" height="90" rx="8" fill="#111827" stroke="#fb923c" stroke-width="2"/>
+<rect x="788" y="228" width="200" height="90" rx="8" fill="#111827" stroke="#ffd84a" stroke-width="2"/>
+<rect x="796" y="236" width="200" height="90" rx="8" fill="#111827" stroke="#f472b6" stroke-width="2"/>
+<rect x="804" y="244" width="200" height="90" rx="8" fill="#111827" stroke="#2dd4bf" stroke-width="2"/>
+<rect x="812" y="252" width="200" height="90" rx="8" fill="#111827" stroke="#a3e635" stroke-width="2"/>
+<text x="830" y="296" class="c">softmax(QKᵀ / √64) V</text>
+<text x="830" y="316" class="c">scores [1, 8, 6, 6]</text>
+<rect x="800" y="336" width="133" height="24" rx="12" fill="#5eead4"/><text x="808" y="353" class="badge">[1, 8, 6, 64]</text>
+<line x1="1022" y1="260" x2="1056" y2="260" stroke="#5eead4" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1060" y="190" width="230" height="140" rx="12" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+<text x="1072" y="216" class="t" font-weight="700">concat</text>
+<text x="1072" y="240" class="c">.transpose(1, 2)</text>
+<text x="1072" y="260" class="c">.contiguous()</text>
+<text x="1072" y="280" class="c">.view(B, T, 512)</text>
+<g><rect x="1072" y="290" width="25" height="14" fill="#38bdf8"/><rect x="1097" y="290" width="25" height="14" fill="#818cf8"/><rect x="1122" y="290" width="25" height="14" fill="#4ade80"/><rect x="1147" y="290" width="25" height="14" fill="#fb923c"/><rect x="1172" y="290" width="25" height="14" fill="#ffd84a"/><rect x="1197" y="290" width="25" height="14" fill="#f472b6"/><rect x="1222" y="290" width="25" height="14" fill="#2dd4bf"/><rect x="1247" y="290" width="25" height="14" fill="#a3e635"/></g>
+<rect x="1080" y="336" width="115" height="24" rx="12" fill="#5eead4"/><text x="1088" y="353" class="badge">[1, 6, 512]</text>
+<line x1="1292" y1="260" x2="1326" y2="260" stroke="#5eead4" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1330" y="190" width="210" height="140" rx="12" fill="#111827" stroke="#c4b5fd" stroke-width="2"/>
+<text x="1342" y="216" class="t" font-weight="700">W_O projection</text>
+<text x="1342" y="240" class="c">Linear(512, 512)</text>
+<text x="1342" y="260" class="c">mixes all heads</text>
+<text x="1342" y="280" class="c">out [1, 6, 512]</text>
+<text x="62" y="400" class="t">Parameters: 4 × (512×512 + 512) = <tspan font-weight="700" fill="#4ade80">1,050,624</tspan> for 1 head OR 8 heads (heads only slice the same matrices).</text>
+<text x="62" y="428" class="t">PyTorch does it all: <tspan class="mono" fill="#fbbf24">nn.MultiheadAttention(512, 8, batch_first=True)</tspan> · <tspan class="mono" fill="#fbbf24">F.scaled_dot_product_attention(q_h, k_h, v_h)</tspan></text>
+<text x="62" y="456" class="t">Real models: GPT-2 small 12 layers × 12 heads (d_head 64) · GPT-3 96 × 96 = 9,216 heads · Llama 2 70B: 64 query heads share 8 K/V heads (GQA)</text>
+<text x="62" y="484" class="s">2017 paper (same compute): 1 head 24.9 · 4 heads 25.5 · 8 heads 25.8 · 16 heads 25.8 · 32 heads 25.4 (translation BLEU, dev set)</text>
+<rect x="40" y="535" width="700" height="440" rx="18" fill="#1e1b4b" fill-opacity="0.6" stroke="#818cf8" stroke-width="2"/>
+<text x="62" y="570" class="h" fill="#c4b5fd">2 · Why many heads: "Ram <tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">ने</tspan> Shyam <tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">को</tspan> letter <tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">लिखा</tspan>"</text>
+<rect x="62" y="588" width="320" height="370" rx="12" fill="#2a0f17" stroke="#f87171" stroke-width="2"/><text x="78" y="616" font-size="18" font-weight="700" fill="#f87171">BUG · 1 head</text>
+<rect x="400" y="588" width="320" height="370" rx="12" fill="#0f2a1a" stroke="#4ade80" stroke-width="2"/><text x="416" y="616" font-size="18" font-weight="700" fill="#4ade80">SOLUTION · 2 heads</text>
+<text x="78" y="644" class="s">query of "<tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">लिखा</tspan>" wants giver AND receiver</text>
+<text x="78" y="668" class="c">Ram</text><rect x="138" y="657" width="94" height="14" rx="3" fill="#f87171"/><text x="238" y="669" class="c">0.47</text>
+<text x="78" y="690" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">ने</tspan></text><rect x="138" y="679" width="3" height="14" rx="3" fill="#f87171"/><text x="147" y="691" class="c">0.01</text>
+<text x="78" y="712" class="c">Shyam</text><rect x="138" y="701" width="94" height="14" rx="3" fill="#f87171"/><text x="238" y="713" class="c">0.47</text>
+<text x="78" y="734" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">को</tspan></text><rect x="138" y="723" width="3" height="14" rx="3" fill="#f87171"/><text x="147" y="735" class="c">0.01</text>
+<text x="78" y="756" class="c">letter</text><rect x="138" y="745" width="3" height="14" rx="3" fill="#f87171"/><text x="147" y="757" class="c">0.01</text>
+<text x="78" y="778" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">लिखा</tspan></text><rect x="138" y="767" width="3" height="14" rx="3" fill="#f87171"/><text x="147" y="779" class="c">0.01</text>
+<text x="78" y="808" class="c">output = ½ Ram + ½ Shyam (blur)</text>
+<text x="78" y="836" class="c">swap names → allclose: True ✗</text>
+<text x="78" y="872" class="s">trained, fetch 3 tokens at once:</text><text x="78" y="896" class="c">1 head → 68% (1,088 params)</text>
+<text x="416" y="644" class="s">head 1 → giver only</text>
+<text x="416" y="668" class="c">Ram</text><rect x="476" y="657" width="194" height="14" rx="3" fill="#38bdf8"/><text x="676" y="669" class="c">0.97</text>
+<text x="416" y="690" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">ने</tspan></text><rect x="476" y="679" width="3" height="14" rx="3" fill="#38bdf8"/><text x="485" y="691" class="c">0.01</text>
+<text x="416" y="712" class="c">Shyam</text><rect x="476" y="701" width="3" height="14" rx="3" fill="#38bdf8"/><text x="485" y="713" class="c">0.01</text>
+<text x="416" y="734" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">को</tspan></text><rect x="476" y="723" width="3" height="14" rx="3" fill="#38bdf8"/><text x="485" y="735" class="c">0.01</text>
+<text x="416" y="756" class="c">letter</text><rect x="476" y="745" width="3" height="14" rx="3" fill="#38bdf8"/><text x="485" y="757" class="c">0.01</text>
+<text x="416" y="778" class="c"><tspan font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif">लिखा</tspan></text><rect x="476" y="767" width="3" height="14" rx="3" fill="#38bdf8"/><text x="485" y="779" class="c">0.01</text>
+<text x="416" y="808" class="s">head 2 → receiver: 0.97 on Shyam</text>
+<text x="416" y="836" class="c">concat = [Ram | Shyam]</text><text x="416" y="858" class="c">swap names → allclose: False ✓</text>
+<text x="416" y="896" class="c">4 heads → 100% (1,088 params)</text>
+<rect x="760" y="535" width="800" height="440" rx="18" fill="#2a1250" fill-opacity="0.6" stroke="#fb923c" stroke-width="2"/>
+<text x="782" y="570" class="h" fill="#fb923c">3 · What breaks → why → solution in code</text>
+<text x="782" y="604" class="s" font-weight="700">what breaks</text><text x="1030" y="604" class="s" font-weight="700">why</text><text x="1260" y="604" class="s" font-weight="700">solution in code</text>
+<rect x="778" y="618" width="764" height="42" rx="8" fill="#111827" fill-opacity="0.8"/>
+<text x="790" y="644" font-size="13" fill="#fca5a5">same output for swapped names</text><text x="1030" y="644" font-size="13" fill="#e0e7ff">1 head = 1 softmax = 1 average</text><text x="1260" y="644" class="c" fill="#86efac" style="fill:#86efac">num_heads = 8 (own W_Q, W_K, W_V)</text>
+<rect x="778" y="666" width="764" height="42" rx="8" fill="#111827" fill-opacity="0.8"/>
+<text x="790" y="692" font-size="13" fill="#fca5a5">silent wrong results, no error</text><text x="1030" y="692" font-size="13" fill="#e0e7ff">view(B, h, T, d) mixes tokens</text><text x="1260" y="692" class="c" fill="#86efac" style="fill:#86efac">view(B, T, h, d).transpose(1, 2)</text>
+<rect x="778" y="714" width="764" height="42" rx="8" fill="#111827" fill-opacity="0.8"/>
+<text x="790" y="740" font-size="13" fill="#fca5a5">attention almost uniform</text><text x="1030" y="740" font-size="13" fill="#e0e7ff">divided by √512 (d_model)</text><text x="1260" y="740" class="c" fill="#86efac" style="fill:#86efac">scores / math.sqrt(d_head)  # √64</text>
+<rect x="778" y="762" width="764" height="42" rx="8" fill="#111827" fill-opacity="0.8"/>
+<text x="790" y="788" font-size="13" fill="#fca5a5">RuntimeError: view size ...</text><text x="1030" y="788" font-size="13" fill="#e0e7ff">view() right after transpose</text><text x="1260" y="788" class="c" fill="#86efac" style="fill:#86efac">.contiguous() before .view()</text>
+<rect x="778" y="810" width="764" height="42" rx="8" fill="#111827" fill-opacity="0.8"/>
+<text x="790" y="836" font-size="13" fill="#fca5a5">heads never mix</text><text x="1030" y="836" font-size="13" fill="#e0e7ff">no output projection</text><text x="1260" y="836" class="c" fill="#86efac" style="fill:#86efac">W_O = nn.Linear(512, 512)</text>
+<rect x="778" y="858" width="764" height="42" rx="8" fill="#111827" fill-opacity="0.8"/>
+<text x="790" y="884" font-size="13" fill="#fca5a5">AssertionError at init</text><text x="1030" y="884" font-size="13" fill="#e0e7ff">512 % 6 != 0</text><text x="1260" y="884" class="c" fill="#86efac" style="fill:#86efac">embed_dim divisible by num_heads</text>
+<rect x="778" y="906" width="764" height="42" rx="8" fill="#111827" fill-opacity="0.8"/>
+<text x="790" y="932" font-size="13" fill="#fca5a5">hand-written heads, slow + buggy</text><text x="1030" y="932" font-size="13" fill="#e0e7ff">re-implementing attention</text><text x="1260" y="932" class="c" fill="#86efac" style="fill:#86efac">nn.MultiheadAttention / F.sdpa</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NDJhYjJlOS01NzhlLTQ2ZWQtODJiYS1kZmQ3YjQ3NDVlMTUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJ7NsPMhtJogdrILPkNj7CwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjZWFiY2FmNi03OWNhLTQ3NmYtOTJkNy0zZTc4MmRiM2YzMTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNodDtofeTJI+iFTRhLa8e3BwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghH+l/P8WUhPW2A3muK9evvJP/d/n8vJ4Y93/4/4KfHKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFZU30ds1mbIJH6PxRzRUFYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICuwxihQ5T4RG/S/ph7GJAjdGLFNY7QBYW3uSE2OkYMAZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTnnZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ0MmFiMmU5LTU3OGUtNDZlZC04MmJhLWRmZDdiNDc0NWUxNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI1ZjQxYzdhLTk0NGEtNDEzZC1iMWNmLTcwZDQzYmUxN2Y2NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCEf6X8/xZSE9bYDea4r16+8k/93+fy8nhj3f/j/gp8cqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggs70y6AwCRiOuKgVaAZSGtloTt5XhXrIZ+jjTQs8pf/qiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggw0uHhgWFEWMwzIIjuhNnqAI55F42E5uNBsWsGdVO+H10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKSZEkwtGJvkTKF4ZZVrk2yRGKIFU8sRNaKdMiYphx4ItPBvEsiqi99xCWm3wYU2g0kCT2YWpG4fQwFmZSOzQAo=</c2pa:manifest></metadata></svg>
