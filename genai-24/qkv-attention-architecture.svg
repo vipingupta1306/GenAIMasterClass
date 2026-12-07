@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Segoe UI', 'Inter', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1236"/><stop offset="0.55" stop-color="#1b1450"/><stop offset="1" stop-color="#2a1458"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#3b4aa0" stroke-opacity="0.18" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+    <radialGradient id="glow1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.35"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.25"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+    <style>
+      .t{fill:#e8e6ff}.m{fill:#a5b4fc}.dim{fill:#8b93c9}
+      .code{font-family:'Cascadia Code','Consolas','Menlo',monospace}
+      .card{fill:#151a45;stroke:#4c4f9c;stroke-width:1.5}
+      .badge{fill:#0b0f2e;stroke:#6366f1;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <circle cx="360" cy="250" r="420" fill="url(#glow1)"/>
+  <circle cx="1600" cy="760" r="460" fill="url(#glow2)"/>
+
+  <!-- title -->
+  <text x="60" y="70" font-size="40" font-weight="700" class="t">Query, Key, Value · scaled dot-product attention</text>
+  <text x="60" y="108" font-size="22" class="m">Gen AI Masterclass Ep 24 · @DecodeWithVipin1306 · Rohan's "tap a word → open its chapter" feature</text>
+  <text x="1860" y="70" font-size="30" text-anchor="end" class="code" fill="#fde68a">softmax( Q·Kᵀ / √d<tspan font-size="20" dy="6">k</tspan><tspan dy="-6"> ) · V</tspan></text>
+
+  <!-- ROW 1: request flow -->
+  <text x="60" y="160" font-size="22" font-weight="700" fill="#fbbf24">1 · ONE REQUEST, WITH TENSOR SHAPES</text>
+  <g>
+    <rect x="60" y="180" width="230" height="200" rx="26" class="card"/>
+    <rect x="80" y="205" width="190" height="34" rx="8" fill="#1f2766"/>
+    <text x="175" y="228" font-size="16" text-anchor="middle" class="t">river <tspan fill="#fbbf24" font-weight="700" text-decoration="underline">bank</tspan> erosion?</text>
+    <text x="175" y="275" font-size="15" text-anchor="middle" class="m">student taps "bank"</text>
+    <text x="175" y="330" font-size="34" text-anchor="middle">📱</text>
+  </g>
+  <line x1="292" y1="280" x2="340" y2="280" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g>
+    <rect x="345" y="190" width="300" height="180" rx="12" class="card"/>
+    <text x="362" y="220" font-size="16" class="code" fill="#38bdf8">POST /chapter</text>
+    <text x="362" y="252" font-size="14" class="code t">{"question":</text>
+    <text x="362" y="274" font-size="14" class="code t">  "river bank erosion",</text>
+    <text x="362" y="296" font-size="14" class="code t"> "word": "bank"}</text>
+    <text x="362" y="340" font-size="14" class="dim">serve.py</text>
+  </g>
+  <line x1="647" y1="280" x2="690" y2="280" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g>
+    <rect x="695" y="200" width="150" height="160" rx="12" class="card"/>
+    <text x="770" y="232" font-size="18" font-weight="700" text-anchor="middle" class="t">embed</text>
+    <text x="770" y="258" font-size="13" text-anchor="middle" class="dim">static word vectors</text>
+    <rect x="715" y="300" width="110" height="30" rx="6" class="badge"/><text x="770" y="321" font-size="15" text-anchor="middle" class="code t">X [3, 4]</text>
+  </g>
+  <line x1="847" y1="280" x2="885" y2="280" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g>
+    <rect x="890" y="185" width="210" height="190" rx="12" class="card"/>
+    <rect x="905" y="200" width="180" height="44" rx="8" fill="#7c2d12" fill-opacity="0.5" stroke="#fb923c"/><text x="995" y="228" font-size="16" text-anchor="middle" class="code" fill="#fdba74">W_Q → Q [3,2]</text>
+    <rect x="905" y="256" width="180" height="44" rx="8" fill="#0c4a6e" fill-opacity="0.5" stroke="#38bdf8"/><text x="995" y="284" font-size="16" text-anchor="middle" class="code" fill="#7dd3fc">W_K → K [3,2]</text>
+    <rect x="905" y="312" width="180" height="44" rx="8" fill="#064e3b" fill-opacity="0.5" stroke="#34d399"/><text x="995" y="340" font-size="16" text-anchor="middle" class="code" fill="#6ee7b7">W_V → V [3,2]</text>
+  </g>
+  <line x1="1102" y1="280" x2="1140" y2="280" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g>
+    <rect x="1145" y="190" width="300" height="180" rx="12" class="card"/>
+    <text x="1295" y="222" font-size="18" font-weight="700" text-anchor="middle" class="t">attention</text>
+    <text x="1165" y="256" font-size="14" class="dim">bank's weights</text>
+    <g font-size="13" class="code">
+      <rect x="1165" y="266" width="76" height="62" fill="#22c55e" fill-opacity="0.85"/><text x="1203" y="346" text-anchor="middle" class="t">river .45</text>
+      <rect x="1257" y="314" width="76" height="14" fill="#94a3b8"/><text x="1295" y="346" text-anchor="middle" class="t">bank .11</text>
+      <rect x="1349" y="266" width="76" height="62" fill="#22c55e" fill-opacity="0.85"/><text x="1387" y="346" text-anchor="middle" class="t">erosion .45</text>
+    </g>
+  </g>
+  <line x1="1447" y1="280" x2="1485" y2="280" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g>
+    <rect x="1490" y="190" width="370" height="180" rx="12" class="card"/>
+    <text x="1508" y="222" font-size="15" class="dim">new "bank" = [geo, money]</text>
+    <text x="1508" y="256" font-size="20" class="code" fill="#86efac">[0.95, 0.05] → Geography</text>
+    <text x="1508" y="290" font-size="14" class="dim">static vector was [0.50, 0.50] → tie</text>
+    <text x="1508" y="330" font-size="15" class="code" fill="#38bdf8">200 {"chapter":</text>
+    <text x="1508" y="352" font-size="15" class="code t">  "Geography · Rivers"}</text>
+  </g>
+
+  <!-- ROW 2 left: 4-stage pipeline -->
+  <text x="60" y="440" font-size="22" font-weight="700" fill="#fbbf24">2 · THE FORMULA IN 4 STAGES (code on each stage)</text>
+  <g font-size="15" class="code">
+    <rect x="60" y="460" width="250" height="150" rx="12" class="card"/>
+    <text x="78" y="492" font-size="18" font-weight="700" class="t" font-family="Segoe UI, Arial">① scores</text>
+    <text x="78" y="526" fill="#fdba74">Q @ K.transpose(-2,-1)</text>
+    <text x="78" y="556" class="dim">every query · every key</text>
+    <rect x="78" y="570" width="96" height="28" rx="6" class="badge"/><text x="126" y="590" text-anchor="middle" class="t">[n, n]</text>
+    <line x1="312" y1="535" x2="345" y2="535" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="350" y="460" width="230" height="150" rx="12" class="card"/>
+    <text x="368" y="492" font-size="18" font-weight="700" class="t" font-family="Segoe UI, Arial">② scale</text>
+    <text x="368" y="526" fill="#fde68a">/ math.sqrt(d_k)</text>
+    <text x="368" y="556" class="dim">d_k = 64 → ÷ 8</text>
+    <text x="368" y="586" class="dim">keeps spread ≈ 1</text>
+    <line x1="582" y1="535" x2="615" y2="535" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="620" y="460" width="250" height="150" rx="12" class="card"/>
+    <text x="638" y="492" font-size="18" font-weight="700" class="t" font-family="Segoe UI, Arial">③ softmax</text>
+    <text x="638" y="526" fill="#fbbf24">F.softmax(s, dim=-1)</text>
+    <text x="638" y="556" class="dim">each ROW sums to 1</text>
+    <text x="638" y="586" class="dim">mask pads first: -inf</text>
+    <line x1="872" y1="535" x2="905" y2="535" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="910" y="460" width="220" height="150" rx="12" class="card"/>
+    <text x="928" y="492" font-size="18" font-weight="700" class="t" font-family="Segoe UI, Arial">④ mix values</text>
+    <text x="928" y="526" fill="#6ee7b7">weights @ V</text>
+    <text x="928" y="556" class="dim">weighted sum</text>
+    <rect x="928" y="570" width="96" height="28" rx="6" class="badge"/><text x="976" y="590" text-anchor="middle" class="t">[n, d_v]</text>
+  </g>
+  <text x="60" y="640" font-size="16" class="m">Same word, same start: "bank interest rate" → weights .11 · .45 · .45 → bank = [0.05, 0.95] → Maths.</text><text x="60" y="664" font-size="16" class="m">PyTorch built-in: F.scaled_dot_product_attention(Q, K, V, attn_mask=keep)</text>
+
+  <!-- ROW 2 right: sqrt d before/after -->
+  <text x="1180" y="440" font-size="22" font-weight="700" fill="#fbbf24">3 · WHY ÷ √d_k (d_k = 512, 8 keys)</text>
+  <g>
+    <rect x="1180" y="460" width="330" height="170" rx="12" class="card" stroke="#ef4444"/>
+    <text x="1198" y="488" font-size="16" font-weight="700" fill="#fca5a5">BUG · no scaling</text>
+    <g fill="#ef4444"><rect x="1200" y="500" width="26" height="80"/></g>
+    <g fill="#475569"><rect x="1234" y="577" width="26" height="3"/><rect x="1268" y="577" width="26" height="3"/><rect x="1302" y="577" width="26" height="3"/><rect x="1336" y="577" width="26" height="3"/><rect x="1370" y="577" width="26" height="3"/><rect x="1404" y="577" width="26" height="3"/><rect x="1438" y="577" width="26" height="3"/></g>
+    <text x="1198" y="608" font-size="14" class="code t">max 1.0000 · grad 0.000000</text>
+    <rect x="1530" y="460" width="330" height="170" rx="12" class="card" stroke="#22c55e"/>
+    <text x="1548" y="488" font-size="16" font-weight="700" fill="#86efac">SOLUTION · / √d_k</text>
+    <g fill="#22c55e"><rect x="1550" y="545" width="26" height="35"/><rect x="1584" y="560" width="26" height="20"/><rect x="1618" y="530" width="26" height="50"/><rect x="1652" y="566" width="26" height="14"/><rect x="1686" y="555" width="26" height="25"/><rect x="1720" y="570" width="26" height="10"/><rect x="1754" y="562" width="26" height="18"/><rect x="1788" y="568" width="26" height="12"/></g>
+    <text x="1548" y="608" font-size="14" class="code t">max 0.4425 · grad 0.015977</text>
+  </g>
+  <text x="1180" y="660" font-size="15" class="m">std of q·k: d_k 4 → 1.99 · 64 → 8.01 · 512 → 22.49 (≈ √d_k)</text>
+
+  <!-- ROW 3: table -->
+  <text x="60" y="715" font-size="22" font-weight="700" fill="#fbbf24">4 · WHAT BREAKS → WHY → SOLUTION IN CODE</text>
+  <g font-size="16">
+    <rect x="60" y="730" width="1800" height="40" rx="8" fill="#26205e"/>
+    <text x="80" y="757" font-weight="700" class="t">Symptom</text><text x="640" y="757" font-weight="700" class="t">Cause</text><text x="1180" y="757" font-weight="700" class="t">Solution in code</text>
+    <g class="t">
+      <rect x="60" y="772" width="1800" height="46" fill="#151a45"/>
+      <text x="80" y="801">"bank" opens Maths in a river question</text><text x="640" y="801">one static vector per word (tie 0.50 / 0.50)</text><text x="1180" y="801" class="code" fill="#86efac">attention layer → contextual vector</text>
+      <rect x="60" y="820" width="1800" height="46" fill="#1a1f52"/>
+      <text x="80" y="849">every word looks mostly at itself</text><text x="640" y="849">scores = X @ X.T, one vector doing 3 jobs</text><text x="1180" y="849" class="code" fill="#86efac">Q, K, V = W_Q(X), W_K(X), W_V(X)</text>
+      <rect x="60" y="868" width="1800" height="46" fill="#151a45"/>
+      <text x="80" y="897">training stuck, softmax gives 1.0 to one word</text><text x="640" y="897">scores spread grows like √d_k → gradient 0</text><text x="1180" y="897" class="code" fill="#86efac">scores = Q @ K.mT / math.sqrt(d_k)</text>
+      <rect x="60" y="916" width="1800" height="46" fill="#1a1f52"/>
+      <text x="80" y="945">answer changes with who else is in the batch</text><text x="640" y="945">softmax(dim=0) runs across the batch</text><text x="1180" y="945" class="code" fill="#86efac">F.softmax(scores, dim=-1) + assert rows sum 1</text>
+      <rect x="60" y="964" width="1800" height="46" fill="#151a45"/>
+      <text x="80" y="993">more padding → different answer</text><text x="640" y="993">pad tokens get attention (0.09 each)</text><text x="1180" y="993" class="code" fill="#86efac">scores.masked_fill(pad, float("-inf"))</text>
+      <rect x="60" y="1012" width="1800" height="46" fill="#1a1f52"/>
+      <text x="80" y="1041">built-in gives wrong output with your mask</text><text x="640" y="1041">SDPA bool mask: True = KEEP (masked_fill: True = hide)</text><text x="1180" y="1041" class="code" fill="#86efac">F.scaled_dot_product_attention(Q, K, V, attn_mask=~pad)</text>
+    </g>
+  </g>
+  <rect width="1920" height="1080" fill="url(#vig)" pointer-events="none"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiNTlmMjk4Yy02MjE1LTRmNDUtODVhZC1hNWMxZmExNTQwZTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHNIyR5bi1WDWV165zpNU70AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyYzc3ZWNhZC02OTg3LTQ2NGItOTVkMC0yNWQxYzA0YWQzNzFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoKellyT5jc8UIkCtOlOT+qQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggqyqMGoCK5PwknmO64ojKVWAuDF0l9MyBrI3wM3XjVl2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaI6m+KkYAnK/HU94GnjyrXQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAjg66MmqFMquvS3yi4GKQmXYA2LvVV8sfY00I48GXFYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTN3Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI1OWYyOThjLTYyMTUtNGY0NS04NWFkLWE1YzFmYTE1NDBlMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJlYjQxZjMxLTE1MGQtNDJiZi1iZTllLWVjOTMzNjU5ZDIzN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCrKowagIrk/CSeY7riiMpVYC4MXSX0zIGsjfAzdeNWXaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTadwZnPg67Xyookw0L1Gtt57sRv9mTwE+Dphk35DFHWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggq5ASFtkTdZ7ZCKjySr/gWQiqhcraVjYJ1IBsGl5B5P10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNQKUKlWc4JQIPKm2eitEC5kdANJAp/acI8H9r81HTfSj5W9dnFEVbTWveSBYAuE6nJETfi9KO9JjcYXxZz8cBw=</c2pa:manifest></metadata></svg>
