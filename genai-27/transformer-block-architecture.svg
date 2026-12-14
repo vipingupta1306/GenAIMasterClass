@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, Segoe UI, DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity=".08"/></pattern>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<radialGradient id="glow1" cx=".2" cy=".3" r=".4"><stop offset="0" stop-color="#818cf8" stop-opacity=".18"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx=".85" cy=".75" r=".4"><stop offset="0" stop-color="#4ade80" stop-opacity=".10"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+<style>.m{font-family:Consolas,'JetBrains Mono','DejaVu Sans Mono',monospace}.h{font-size:22px;font-weight:700}.t{font-size:16px;fill:#e0e7ff}.s{font-size:14px;fill:#c7d2fe}.x{font-size:12.5px;fill:#c7d2fe}</style></defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+<rect width="1600" height="1000" fill="url(#glow1)"/><rect width="1600" height="1000" fill="url(#glow2)"/>
+<text x="50" y="62" class="h" fill="#ffd84a" style="font-size:34px">The transformer block: architecture</text>
+<text x="50" y="92" class="s">Gen AI Masterclass · Episode 27 · Rohan's tap-a-word feature: "divide 5 by 2" → which chapter?</text>
+<rect x="50" y="125" width="230" height="100" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="165.0" y="157" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:20px">Request</text>
+<text x="165.0" y="183" text-anchor="middle" class="s">GET /chapter?word=divide</text>
+<text x="165.0" y="204" text-anchor="middle" class="s">"divide 5 by 2"</text>
+<rect x="330" y="125" width="230" height="100" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="445.0" y="157" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:20px">Tokens</text>
+<text x="445.0" y="183" text-anchor="middle" class="s">embeddings [1, 4, d]</text>
+<text x="445.0" y="204" text-anchor="middle" class="s">RoPE inside attention</text>
+<rect x="610" y="125" width="330" height="100" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#818cf8" stroke-width="3"/>
+<text x="775.0" y="157" text-anchor="middle" class="h m" fill="#818cf8" style="font-size:20px">Transformer block ×N</text>
+<text x="775.0" y="183" text-anchor="middle" class="s">same shape in and out: [B, T, d]</text>
+<text x="775.0" y="204" text-anchor="middle" class="s">for block in self.blocks: x = block(x)</text>
+<rect x="990" y="125" width="230" height="100" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="3"/>
+<text x="1105.0" y="157" text-anchor="middle" class="h m" fill="#ffd84a" style="font-size:20px">Final LayerNorm</text>
+<text x="1105.0" y="183" text-anchor="middle" class="s">x = self.ln_f(x)</text>
+<text x="1105.0" y="204" text-anchor="middle" class="s">(pre-LN models)</text>
+<rect x="1270" y="125" width="280" height="100" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="1410.0" y="157" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:20px">Chapter</text>
+<text x="1410.0" y="183" text-anchor="middle" class="s">"divide" → Division</text>
+<text x="1410.0" y="204" text-anchor="middle" class="s">"2" → Numbers</text>
+<path d="M280 175L330 175" stroke="#818cf8" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+<path d="M560 175L610 175" stroke="#818cf8" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+<path d="M940 175L990 175" stroke="#818cf8" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+<path d="M1220 175L1270 175" stroke="#818cf8" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+<rect x="50" y="260" width="520" height="440" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#818cf8" stroke-width="3"/>
+<text x="310" y="292" text-anchor="middle" class="h m" fill="#818cf8" style="font-size:20px">One block (pre-LN, GPT-2 / Llama style)</text>
+<path d="M130 320L130 665" stroke="#4ade80" stroke-width="8" stroke-opacity=".85" fill="none" marker-end="url(#arg)"/>
+<text x="104" y="500" text-anchor="middle" class="x" fill="#4ade80" transform="rotate(-90 104 500)" style="fill:#4ade80">residual highway: x passes untouched</text>
+<text x="130" y="316" text-anchor="middle" class="s m">x</text>
+<path d="M130 340L170 340L170 372L198 372" stroke="#c7d2fe" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="200" y="350" width="170" height="44" rx="10" fill="#151b44" stroke="#ffd84a" stroke-width="2.5"/>
+<text x="285" y="378" text-anchor="middle" class="t m" style="font-size:15px;fill:#ffd84a">LayerNorm</text>
+<text x="385" y="377" class="x m">self.ln1(x)</text>
+<rect x="200" y="410" width="170" height="44" rx="10" fill="#151b44" stroke="#818cf8" stroke-width="2.5"/>
+<text x="285" y="438" text-anchor="middle" class="t m" style="font-size:15px;fill:#818cf8">Multi-head attn</text>
+<text x="385" y="437" class="x m">mix tokens</text>
+<path d="M285 394L285 410" stroke="#c7d2fe" stroke-width="2"/>
+<path d="M285 454L285 474L148 474" stroke="#c7d2fe" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<circle cx="130" cy="474" r="16" fill="#0d1330" stroke="#4ade80" stroke-width="3"/><text x="130" y="481" text-anchor="middle" class="h" fill="#4ade80">+</text>
+<path d="M130 496L170 496L170 532L198 532" stroke="#c7d2fe" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="200" y="510" width="170" height="44" rx="10" fill="#151b44" stroke="#ffd84a" stroke-width="2.5"/>
+<text x="285" y="538" text-anchor="middle" class="t m" style="font-size:15px;fill:#ffd84a">LayerNorm</text>
+<text x="385" y="537" class="x m">self.ln2(x)</text>
+<rect x="200" y="570" width="170" height="44" rx="10" fill="#151b44" stroke="#fb923c" stroke-width="2.5"/>
+<text x="285" y="598" text-anchor="middle" class="t m" style="font-size:15px;fill:#fb923c">FFN</text>
+<text x="385" y="597" class="x m">d → 4d → GELU → d</text>
+<path d="M285 554L285 570" stroke="#c7d2fe" stroke-width="2"/>
+<path d="M285 614L285 634L148 634" stroke="#c7d2fe" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<circle cx="130" cy="634" r="16" fill="#0d1330" stroke="#4ade80" stroke-width="3"/><text x="130" y="641" text-anchor="middle" class="h" fill="#4ade80">+</text>
+<text x="200" y="685" class="x m" style="fill:#e0e7ff">x = x + attn(ln1(x));  x = x + ffn(ln2(x))</text>
+<rect x="600" y="260" width="500" height="440" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#f87171" stroke-width="3"/>
+<text x="850" y="292" text-anchor="middle" class="h m" fill="#f87171" style="font-size:17px">Remove a part → what breaks (real outputs)</text>
+<text x="620" y="326" class="t" style="font-size:14.5px">Token similarity, 12 attention layers (1.0 = all tokens same)</text>
+<text x="620" y="352" class="x m">input</text>
+<rect x="740" y="340" width="7.5" height="15" rx="4" fill="#38bdf8" opacity=".9"/>
+<text x="753.5" y="352" class="x m" style="fill:#e0e7ff">0.02</text>
+<text x="620" y="374" class="x m">attn only</text>
+<rect x="740" y="362" width="313.0" height="15" rx="4" fill="#f87171" opacity=".9"/>
+<text x="1059.0" y="374" class="x m" style="fill:#e0e7ff">1.00</text>
+<text x="620" y="396" class="x m">+ residual</text>
+<rect x="740" y="384" width="143.4" height="15" rx="4" fill="#4ade80" opacity=".9"/>
+<text x="889.4" y="396" class="x m" style="fill:#e0e7ff">0.46</text>
+<text x="620" y="436" class="t" style="font-size:14.5px">Input std by depth, 48 blocks, residual + FFN</text>
+<text x="620" y="462" class="x m">no norm L1</text>
+<rect x="740" y="450" width="7.0" height="15" rx="4" fill="#fbbf24" opacity=".9"/>
+<text x="753.0" y="462" class="x m" style="fill:#e0e7ff">1.0</text>
+<text x="620" y="484" class="x m">no norm L24</text>
+<rect x="740" y="472" width="28.7" height="15" rx="4" fill="#fbbf24" opacity=".9"/>
+<text x="774.7" y="484" class="x m" style="fill:#e0e7ff">4.2</text>
+<text x="620" y="506" class="x m">no norm L48</text>
+<rect x="740" y="494" width="315.6" height="15" rx="4" fill="#f87171" opacity=".9"/>
+<text x="1061.6" y="506" class="x m" style="fill:#e0e7ff">45.6</text>
+<text x="620" y="528" class="x m">LayerNorm L48</text>
+<rect x="740" y="516" width="6.9" height="15" rx="4" fill="#4ade80" opacity=".9"/>
+<text x="752.9" y="528" class="x m" style="fill:#e0e7ff">1.0</text>
+<text x="620" y="576" class="t" style="font-size:14.5px">24 blocks, same lr: final loss (lower = better)</text>
+<text x="620" y="602" class="x m">post-LN</text>
+<rect x="740" y="590" width="310.7" height="15" rx="4" fill="#f87171" opacity=".9"/>
+<text x="1056.7" y="602" class="x m" style="fill:#e0e7ff">0.820</text>
+<text x="620" y="624" class="x m">post+warmup</text>
+<rect x="740" y="612" width="250.5" height="15" rx="4" fill="#fbbf24" opacity=".9"/>
+<text x="996.5" y="624" class="x m" style="fill:#e0e7ff">0.661</text>
+<text x="620" y="646" class="x m">pre-LN</text>
+<rect x="740" y="634" width="210.7" height="15" rx="4" fill="#4ade80" opacity=".9"/>
+<text x="956.7" y="646" class="x m" style="fill:#e0e7ff">0.556</text>
+<rect x="1130" y="260" width="420" height="440" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="1340" y="292" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:20px">Where the weights live (d = 768)</text>
+<rect x="1160" y="320" width="120.0" height="34" rx="6" fill="#818cf8"/>
+<rect x="1280.0" y="320" width="240.0" height="34" rx="6" fill="#fb923c"/>
+<text x="1160" y="376" class="x m" style="fill:#a5b4fc">attention 2,362,368 (4d²) = 1/3</text>
+<text x="1160" y="396" class="x m" style="fill:#fb923c">FFN 4,722,432 (8d²) = 2/3</text>
+<text x="1160" y="428" class="s m" style="fill:#c7d2fe;font-size:13.5px">One GPT-2 small block: 7,087,872</text>
+<text x="1160" y="450" class="s m" style="fill:#c7d2fe;font-size:13.5px">× 12 blocks = 85,054,464</text>
+<text x="1160" y="472" class="s m" style="fill:#c7d2fe;font-size:13.5px">+ token table 50,257 × 768</text>
+<text x="1160" y="494" class="s m" style="fill:#c7d2fe;font-size:13.5px">+ position table 1,024 × 768</text>
+<text x="1160" y="516" class="s m" style="fill:#c7d2fe;font-size:13.5px">+ final LayerNorm 1,536</text>
+<text x="1160" y="538" class="s m" style="fill:#ffd84a;font-size:13.5px">= 124,439,808 (GPT-2 small)</text>
+<text x="1160" y="560" class="s m" style="fill:#c7d2fe;font-size:13.5px"></text>
+<text x="1160" y="582" class="s m" style="fill:#c7d2fe;font-size:13.5px">GPT-3: same block × 96</text>
+<text x="1160" y="604" class="s m" style="fill:#c7d2fe;font-size:13.5px">Llama-style: RMSNorm + SwiGLU</text>
+<text x="1160" y="626" class="s m" style="fill:#c7d2fe;font-size:13.5px">PyTorch: nn.TransformerEncoderLayer(</text>
+<text x="1160" y="648" class="s m" style="fill:#4ade80;font-size:13.5px">  768, 12, 3072, norm_first=True)</text>
+<text x="1160" y="670" class="s m" style="fill:#4ade80;font-size:13.5px">→ same 7,087,872 params: True</text>
+<rect x="50" y="730" width="1500" height="240" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="3"/>
+<text x="75" y="764" class="h" fill="#ffd84a" style="font-size:18px">What breaks</text>
+<text x="470" y="764" class="h" fill="#ffd84a" style="font-size:18px">Why</text>
+<text x="930" y="764" class="h" fill="#ffd84a" style="font-size:18px">Solution in code</text>
+<text x="75" y="794" class="s" style="fill:#fca5a5">Every token becomes the same vector</text>
+<text x="470" y="794" class="s">attention = weighted average, repeated 12×</text>
+<text x="930" y="794" class="s m" style="fill:#86efac">h = h + attn(h)   (residual)</text>
+<text x="75" y="822" class="s" style="fill:#fca5a5">Layer 1 gets gradient 0.0000000004</text>
+<text x="470" y="822" class="s">no direct path back through 12 layers</text>
+<text x="930" y="822" class="s m" style="fill:#86efac">residual: d/dx (x + f(x)) = 1 + f'(x)</text>
+<text x="75" y="850" class="s" style="fill:#fca5a5">FFN adds nothing new</text>
+<text x="470" y="850" class="s">no activation → two Linear = one Linear</text>
+<text x="930" y="850" class="s m" style="fill:#86efac">self.down(F.gelu(self.up(x)))</text>
+<text x="75" y="878" class="s" style="fill:#fca5a5">Input std 1 → 45 by layer 48</text>
+<text x="470" y="878" class="s">every residual add makes numbers bigger</text>
+<text x="930" y="878" class="s m" style="fill:#86efac">x + attn(self.ln1(x))   (LayerNorm per token)</text>
+<text x="75" y="906" class="s" style="fill:#fca5a5">Same question, different vector in a batch</text>
+<text x="470" y="906" class="s">BatchNorm uses the other examples' stats</text>
+<text x="930" y="906" class="s m" style="fill:#86efac">nn.LayerNorm(d), not nn.BatchNorm1d(d)</text>
+<text x="75" y="934" class="s" style="fill:#fca5a5">Deep post-LN stuck without warmup</text>
+<text x="470" y="934" class="s">LayerNorm sits on the highway itself</text>
+<text x="930" y="934" class="s m" style="fill:#86efac">pre-LN, or nn.TransformerEncoderLayer(norm_first=True)</text>
+<rect width="1600" height="1000" fill="url(#vig)" pointer-events="none"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNTBjNTYzOS0zMmUxLTQ4OTMtYWM2Ny1jZjQ4ZGUyZjc3ZGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJPHs5p1b12mencQqen3lgMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkY2RmY2FlNi1kMWU5LTRiODMtOTA5OS1lNjA4ZDU5ZTJlMjVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo1q3LzIap0BpRT/A2kq5lIwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggBb8fduHratW/sKDoGMENc9Z837hxELKdHviyF/K7W2+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaL5djLTfwdJV7FWxsTI8zv0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIC3BYtbMiByb6cA6nbqtPuT97GaxcGW/8gJtbd7KoMglZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTZHZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ1MGM1NjM5LTMyZTEtNDg5My1hYzY3LWNmNDhkZTJmNzdkYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNkNzhjMjg0LTk5OWMtNDFiOC1hN2FkLWQ1Yjk2OTg0YjNhOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAFvx924etq1b+woOgYwQ1z1nzfuHEQsp0e+LIX8rtbb6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfbzd3yzKicKKUMuvHJtyL/98UJ9jHjGsxvtqA2FqCXeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2Wy8O5ij6PfcWY+zIgTd8eQZx4leBi++pgyN+sIJeLx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHKe6c0JFsvxuPNIn5lmp8DyVM/1aGf4Gt6UZx0hdnvJyY2Hj6rf1h2Ese/JbaJgZz+Mtnixw5QtyHf7fYdwoiM=</c2pa:manifest></metadata></svg>
