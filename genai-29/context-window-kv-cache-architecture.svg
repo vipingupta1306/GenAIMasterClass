@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity=".08"/></pattern>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<style>.m{font-family:Consolas,'JetBrains Mono',monospace}.h{font-size:22px;font-weight:700}.t{font-size:16px;fill:#e0e7ff}.s{font-size:14px;fill:#c7d2fe}</style></defs>
+<rect width="1600" height="1040" fill="url(#bg)"/><rect width="1600" height="1040" fill="url(#grid)"/>
+<text x="50" y="62" class="h" fill="#ffd84a" style="font-size:34px">Context window and KV cache: architecture</text>
+<text x="50" y="92" class="s">Gen AI Masterclass · Episode 29 · Rohan's "chat with your chapter": one request from prompt to streamed answer</text>
+<rect x="40" y="125" width="200" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="140.0" y="157" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:19px">Student</text>
+<text x="140.0" y="183" text-anchor="middle" class="s">POST /chat</text>
+<text x="140.0" y="204" text-anchor="middle" class="s">"Ohm's law kya hai?"</text>
+<rect x="275" y="125" width="250" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="400.0" y="157" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:19px">Prompt builder</text>
+<text x="400.0" y="183" text-anchor="middle" class="s">1 system + top-4 chunks</text>
+<text x="400.0" y="204" text-anchor="middle" class="s">(stable prefix FIRST)</text>
+<text x="400.0" y="225" text-anchor="middle" class="s">2 time + question LAST</text>
+<rect x="560" y="125" width="220" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="670.0" y="157" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:19px">Prompt cache</text>
+<text x="670.0" y="183" text-anchor="middle" class="s">exact-prefix match</text>
+<text x="670.0" y="204" text-anchor="middle" class="s">7,750 tokens reused</text>
+<text x="670.0" y="225" text-anchor="middle" class="s">(OpenAI / Anthropic)</text>
+<rect x="815" y="125" width="230" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="3"/>
+<text x="930.0" y="157" text-anchor="middle" class="h m" fill="#ffd84a" style="font-size:19px">Prefill</text>
+<text x="930.0" y="183" text-anchor="middle" class="s">whole prompt once</text>
+<text x="930.0" y="204" text-anchor="middle" class="s">Q·Kᵀ = n × n scores</text>
+<text x="930.0" y="225" text-anchor="middle" class="s">→ time to 1st token</text>
+<rect x="1080" y="125" width="220" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#818cf8" stroke-width="3"/>
+<text x="1190.0" y="157" text-anchor="middle" class="h m" fill="#818cf8" style="font-size:19px">KV cache</text>
+<text x="1190.0" y="183" text-anchor="middle" class="s">per layer: K, V</text>
+<text x="1190.0" y="204" text-anchor="middle" class="s">[tokens, d] · append</text>
+<text x="1190.0" y="225" text-anchor="middle" class="s">128 KiB / token*</text>
+<rect x="1335" y="125" width="225" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="1447.5" y="157" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:19px">Decode loop</text>
+<text x="1447.5" y="183" text-anchor="middle" class="s">1 new token / step</text>
+<text x="1447.5" y="204" text-anchor="middle" class="s">q·cached K → softmax</text>
+<text x="1447.5" y="225" text-anchor="middle" class="s">→ stream answer</text>
+<line x1="243" y1="192.5" x2="270" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="528" y1="192.5" x2="555" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="783" y1="192.5" x2="810" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="1048" y1="192.5" x2="1075" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="1303" y1="192.5" x2="1330" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M1447 264 C1447 305 1190 305 1190 266" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+<text x="1318" y="312" text-anchor="middle" class="s m" fill="#4ade80">append new k, v</text>
+<text x="1190" y="336" text-anchor="middle" class="s" style="font-size:12px">* Llama 3.1 8B, fp16, 8 K/V heads (GQA)</text>
+<rect x="40" y="360" width="360" height="320" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#fb923c" stroke-opacity=".7" stroke-width="2"/>
+<text x="60" y="392" class="h" fill="#fb923c" style="font-size:19px">1 · Context window = one budget</text>
+<line x1="351.3" y1="415" x2="351.3" y2="575" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="347.3" y="412" text-anchor="end" class="s m" style="fill:#ef4444;font-size:12px">n_ctx 8,192</text>
+<rect x="60.0" y="425" width="12.4" height="30" fill="#818cf8" fill-opacity=".85"/>
+<rect x="72.4" y="425" width="263.1" height="30" fill="#38bdf8" fill-opacity=".85"/>
+<text x="204.0" y="445" text-anchor="middle" class="m" style="font-size:12px;fill:#0b1030;font-weight:700">chapter 7,400</text>
+<rect x="335.6" y="425" width="22.0" height="30" fill="#c084fc" fill-opacity=".85"/>
+<rect x="357.6" y="425" width="1.4" height="30" fill="#ffd84a" fill-opacity=".85"/>
+<rect x="359.0" y="425" width="18.2" height="30" fill="#4ade80" fill-opacity=".85"/>
+<text x="60" y="477" class="s m" fill="#ef4444" style="fill:#ef4444">8,922 &gt; 8,192 → error</text>
+<rect x="60.0" y="510" width="12.4" height="30" fill="#818cf8" fill-opacity=".85"/>
+<rect x="72.4" y="510" width="56.9" height="30" fill="#38bdf8" fill-opacity=".85"/>
+<text x="100.9" y="530" text-anchor="middle" class="m" style="font-size:12px;fill:#0b1030;font-weight:700">top-4</text>
+<rect x="129.3" y="510" width="22.0" height="30" fill="#c084fc" fill-opacity=".85"/>
+<rect x="151.4" y="510" width="1.4" height="30" fill="#ffd84a" fill-opacity=".85"/>
+<rect x="152.8" y="510" width="18.2" height="30" fill="#4ade80" fill-opacity=".85"/>
+<text x="60" y="562" class="s m" fill="#4ade80" style="fill:#4ade80">3,122 → fits (RAG)</text>
+<text x="60" y="610" class="s">prompt tokens + max_new_tokens ≤ n_ctx</text>
+<text x="60" y="634" class="s">limit = positions seen in training</text>
+<text x="60" y="658" class="s">trimming history alone: 8,302 → still fails</text>
+<rect x="420" y="360" width="370" height="320" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#ffd84a" stroke-opacity=".7" stroke-width="2"/>
+<text x="440" y="392" class="h" fill="#ffd84a" style="font-size:19px">2 · Cost: n² attention, KV cache</text>
+<rect x="450" y="542" width="38" height="8" rx="4" fill="#ffd84a" fill-opacity=".85"/>
+<text x="469" y="568" text-anchor="middle" class="s m">2K</text>
+<text x="469" y="536" text-anchor="middle" class="s m" style="fill:#ffd84a">1×</text>
+<rect x="505" y="518" width="38" height="32" rx="4" fill="#ffd84a" fill-opacity=".85"/>
+<text x="524" y="568" text-anchor="middle" class="s m">4K</text>
+<text x="524" y="512" text-anchor="middle" class="s m" style="fill:#ffd84a">4×</text>
+<rect x="560" y="422" width="38" height="128" rx="4" fill="#ffd84a" fill-opacity=".85"/>
+<text x="579" y="568" text-anchor="middle" class="s m">8K</text>
+<text x="579" y="416" text-anchor="middle" class="s m" style="fill:#ffd84a">16×</text>
+<text x="450" y="626" class="s">2× tokens ≈ 4× attention time</text>
+<text x="450" y="648" class="s">128K: 17.2 billion scores / head / layer</text>
+<text x="628" y="426" class="s m" style="fill:#ef4444">no cache</text>
+<rect x="628" y="434" width="130" height="22" fill="#ef4444" fill-opacity=".8"/>
+<text x="628" y="474" class="s m">439,800 K/V rows</text>
+<text x="628" y="506" class="s m" style="fill:#4ade80">KV cache</text>
+<rect x="628" y="514" width="3" height="22" fill="#4ade80"/>
+<text x="628" y="554" class="s m">2,398 rows</text>
+<text x="628" y="576" class="s m" style="fill:#4ade80">183× fewer rows</text>
+<text x="628" y="598" class="s m">same tokens: True</text>
+<text x="450" y="670" class="s" style="font-size:12px">1,000-token prompt, 200-token answer, 2 layers</text>
+<rect x="810" y="360" width="370" height="320" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#818cf8" stroke-opacity=".7" stroke-width="2"/>
+<text x="830" y="392" class="h" fill="#818cf8" style="font-size:19px">3 · KV cache memory (fp16)</text>
+<text x="830" y="426" class="s m" style="fill:#e0e7ff;font-size:11.5px">2 × layers × kv_heads × head_dim × tokens × 2 B</text>
+<text x="830" y="452" class="s">Llama 2 7B · 4K</text>
+<rect x="830" y="460" width="7.8" height="18" rx="3" fill="#38bdf8" fill-opacity=".85"/>
+<text x="843.8" y="474" class="s m" style="fill:#38bdf8">2 GiB</text>
+<text x="830" y="504" class="s">Llama 3.1 8B · 128K (GQA, 8 K/V)</text>
+<rect x="830" y="512" width="62.4" height="18" rx="3" fill="#818cf8" fill-opacity=".85"/>
+<text x="898.4" y="526" class="s m" style="fill:#818cf8">16 GiB</text>
+<text x="830" y="556" class="s">same, all 32 heads keep K/V</text>
+<rect x="830" y="564" width="249.6" height="18" rx="3" fill="#ef4444" fill-opacity=".85"/>
+<text x="1085.6" y="578" class="s m" style="fill:#ef4444">64 GiB</text>
+<text x="830" y="608" class="s">Llama 3.1 8B weights</text>
+<rect x="830" y="616" width="58.5" height="18" rx="3" fill="#ffd84a" fill-opacity=".85"/>
+<text x="894.5" y="630" class="s m" style="fill:#ffd84a">15 GiB</text>
+<text x="830" y="662" class="s" style="font-size:13px">per user! vLLM PagedAttention = less waste</text>
+<rect x="1200" y="360" width="360" height="320" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#4ade80" stroke-opacity=".7" stroke-width="2"/>
+<text x="1220" y="392" class="h" fill="#4ade80" style="font-size:19px">4 · Lost in the middle</text>
+<path d="M1230,450 L1278,498 L1326,518 L1374,522 L1422,514 L1470,486 L1518,442" fill="none" stroke="#4ade80" stroke-width="4"/>
+<line x1="1225" y1="505.6" x2="1530" y2="505.6" stroke="#ef4444" stroke-dasharray="5 4" stroke-width="2"/>
+<text x="1220" y="446" class="s" style="fill:#ef4444;font-size:12px">- - -  no documents at all (closed-book)</text>
+<text x="1230" y="572" class="s" style="font-size:12px">start</text><text x="1375" y="572" text-anchor="middle" class="s" style="font-size:12px">middle</text><text x="1520" y="572" text-anchor="end" class="s" style="font-size:12px">end</text>
+<text x="1220" y="426" class="s" style="font-size:12px">answer position vs accuracy (shape, Liu et al. 2023)</text>
+<text x="1220" y="604" class="s m" style="font-size:13px">reorder(c1..c10) →</text>
+<text x="1220" y="626" class="s m" style="font-size:13px;fill:#4ade80">c2 c4 c6 c8 c10 c9 c7 c5 c3 c1</text>
+<text x="1220" y="654" class="s" style="font-size:13px">best at the ends · LangChain LongContextReorder</text>
+<text x="40" y="710" class="h" fill="#e0e7ff">What breaks → why → solution in code</text>
+<rect x="40" y="726" width="1520" height="34" rx="6" fill="#1e1b4b"/>
+<text x="54" y="749" class="t" style="font-weight:700;fill:#ffd84a">What breaks</text>
+<text x="344" y="749" class="t" style="font-weight:700;fill:#ffd84a">Why</text>
+<text x="794" y="749" class="t" style="font-weight:700;fill:#ffd84a">Solution in code</text>
+<rect x="40" y="762" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="787" class="t" style="fill:#fca5a5">context length error</text>
+<text x="344" y="787" class="t" style="fill:#e0e7ff">prompt + answer > n_ctx (8,192)</text>
+<text x="794" y="787" class="m t" style="fill:#86efac">reserve max_new_tokens · send top-k chunks</text>
+<rect x="40" y="804" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="829" class="t" style="fill:#fca5a5">first token takes seconds</text>
+<text x="344" y="829" class="t" style="fill:#e0e7ff">attention = n × n scores (prefill)</text>
+<text x="794" y="829" class="m t" style="fill:#86efac">shorter prompt · FlashAttention / SDPA tiles</text>
+<rect x="40" y="846" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="871" class="t" style="fill:#fca5a5">every new word slow</text>
+<text x="344" y="871" class="t" style="fill:#e0e7ff">K, V recomputed for all old tokens</text>
+<text x="794" y="871" class="m t" style="fill:#86efac">KV cache: append k, v; attend over cache</text>
+<rect x="40" y="888" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="913" class="t" style="fill:#fca5a5">GPU out of memory</text>
+<text x="344" y="913" class="t" style="fill:#e0e7ff">cache = 128 KiB × tokens × users</text>
+<text x="794" y="913" class="m t" style="fill:#86efac">GQA · per-user context limit · vLLM PagedAttention</text>
+<rect x="40" y="930" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="955" class="t" style="fill:#fca5a5">same chapter billed every time</text>
+<text x="344" y="955" class="t" style="fill:#e0e7ff">timestamp first → prefix changes</text>
+<text x="794" y="955" class="m t" style="fill:#86efac">stable prefix first · cache_control / cached_tokens</text>
+<rect x="40" y="972" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="997" class="t" style="fill:#fca5a5">answer in the middle missed</text>
+<text x="344" y="997" class="t" style="fill:#e0e7ff">U-shaped attention to position</text>
+<text x="794" y="997" class="m t" style="fill:#86efac">reorder: best chunks at start and end</text>
+<text x="1560" y="1026" text-anchor="end" class="s" style="font-size:12px">@DecodeWithVipin1306 · code: context_window_kv_cache.py</text>
+<rect width="1600" height="1040" fill="url(#vig)" pointer-events="none"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4OTI1MmFkZi03OTdjLTQxNmUtOWY0ZC1iZTZkZTNhMmI5OWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEEivXg0EZLL32SGcRB2jwgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxZDRmYzYyMy1lMmIxLTQyY2UtOWQyMy0wMjFjYmFjZWU3YjNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNov6MCkUtA+PJ6M7Awes8MEQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggOXwVHrV3tOT7ayA8CCsV0qzV/7rN6B5JxopBFUewWkqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBgUeJUjOGe2D0rU38BFPGwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIF+yd2zTnIZwh/F+UR9qdtthRbxo9sdipEEPmSv2GdMNZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTheZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg5MjUyYWRmLTc5N2MtNDE2ZS05ZjRkLWJlNmRlM2EyYjk5ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRjMzdlYTA1LTRkYjMtNDE0MS04ZTczLWRiYjc4YjMwNGI3MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA5fBUetXe05PtrIDwIKxXSrNX/us3oHknGikEVR7BaSqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggca3W1iBgyb9+REQ98za/pleG1OtPjkducVXhVCVXCKWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg+qVHl35fjwPFGLcN6/5uP/zghpIjpU2wa2fa8XaPnc90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMOEwhoPf+V8FCoq/Ks3Jn/I0A+AqjWERMki//sXBOaP5sgvlu6U1wVQQRKY+aZRIl2TWQxDqhObhmDQshTFuTk=</c2pa:manifest></metadata></svg>
