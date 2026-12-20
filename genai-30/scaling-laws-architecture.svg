@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity=".08"/></pattern>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<style>.m{font-family:Consolas,'JetBrains Mono','DejaVu Sans Mono',monospace}.h{font-size:22px;font-weight:700}.t{font-size:16px;fill:#e0e7ff}.s{font-size:14px;fill:#c7d2fe}</style></defs>
+<rect width="1600" height="1040" fill="url(#bg)"/><rect width="1600" height="1040" fill="url(#grid)"/>
+<text x="50" y="62" class="h" fill="#ffd84a" style="font-size:34px">Scaling laws: architecture of a training plan</text>
+<text x="50" y="92" class="s">Gen AI Masterclass · Episode 30 · Rohan's own model: from a GPU budget to model size, tokens, serving cost and evals</text>
+<rect x="40" y="125" width="196" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="3"/>
+<text x="138.0" y="157" text-anchor="middle" class="h m" fill="#ffd84a" style="font-size:17px">GPU budget</text>
+<text x="138.0" y="183" text-anchor="middle" class="s">8 × H100 · 10 days</text>
+<text x="138.0" y="204" text-anchor="middle" class="s">peak 989 TFLOPS</text>
+<text x="138.0" y="225" text-anchor="middle" class="s">= 6.84e21 FLOPs</text>
+<line x1="239" y1="192.5" x2="261" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="265" y="125" width="196" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="363.0" y="157" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:17px">× MFU</text>
+<text x="363.0" y="183" text-anchor="middle" class="s">useful work / peak</text>
+<text x="363.0" y="204" text-anchor="middle" class="s">0.40 (measure it)</text>
+<text x="363.0" y="225" text-anchor="middle" class="s">= 2.73e21 FLOPs</text>
+<line x1="464" y1="192.5" x2="486" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="490" y="125" width="196" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="3"/>
+<text x="588.0" y="157" text-anchor="middle" class="h m" fill="#ffd84a" style="font-size:17px">C ≈ 6·N·D</text>
+<text x="588.0" y="183" text-anchor="middle" class="s">fwd 2 + bwd 4</text>
+<text x="588.0" y="204" text-anchor="middle" class="s">per param per token</text>
+<text x="588.0" y="225" text-anchor="middle" class="s">D = C / 6N</text>
+<line x1="689" y1="192.5" x2="711" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="715" y="125" width="196" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#818cf8" stroke-width="3"/>
+<text x="813.0" y="157" text-anchor="middle" class="h m" fill="#818cf8" style="font-size:17px">Chinchilla split</text>
+<text x="813.0" y="183" text-anchor="middle" class="s">~20 tokens / param</text>
+<text x="813.0" y="204" text-anchor="middle" class="s">N = √(C/120)</text>
+<text x="813.0" y="225" text-anchor="middle" class="s">4.8B · 95B tokens</text>
+<line x1="914" y1="192.5" x2="936" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="940" y="125" width="196" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="1038.0" y="157" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:17px">Serving check</text>
+<text x="1038.0" y="183" text-anchor="middle" class="s">2N FLOPs / token</text>
+<text x="1038.0" y="204" text-anchor="middle" class="s">flat valley: 3B ok</text>
+<text x="1038.0" y="225" text-anchor="middle" class="s">3B · 152B tokens</text>
+<line x1="1139" y1="192.5" x2="1161" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="1165" y="125" width="196" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="1263.0" y="157" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:17px">Data check</text>
+<text x="1263.0" y="183" text-anchor="middle" class="s">40B unique tokens</text>
+<text x="1263.0" y="204" text-anchor="middle" class="s">152B / 40B = 3.8</text>
+<text x="1263.0" y="225" text-anchor="middle" class="s">≤ ~4 epochs ok</text>
+<line x1="1364" y1="192.5" x2="1386" y2="192.5" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="1390" y="125" width="196" height="135" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#f472b6" stroke-width="3"/>
+<text x="1488.0" y="157" text-anchor="middle" class="h m" fill="#f472b6" style="font-size:17px">Eval</text>
+<text x="1488.0" y="183" text-anchor="middle" class="s">exact match jumps</text>
+<text x="1488.0" y="204" text-anchor="middle" class="s">per-digit smooth</text>
+<text x="1488.0" y="225" text-anchor="middle" class="s">log both</text>
+<text x="800" y="300" text-anchor="middle" class="s" style="font-size:13px">Numbers from scaling_laws.py (plain Python). Story budget: 8 × H100 for 10 days; MFU 40% assumed / measured from a trial run.</text>
+<rect x="40" y="330" width="360" height="350" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#ffd84a" stroke-opacity=".7" stroke-width="2"/>
+<text x="60" y="362" class="h" fill="#ffd84a" style="font-size:19px">1 · GPUs and FLOPs</text>
+<text x="60" y="398" class="s">spec-sheet plan (BUG)</text>
+<rect x="60" y="408" width="300" height="28" rx="4" fill="#ef4444" fill-opacity=".8"/><text x="70" y="427" class="m" style="font-size:13px;fill:#0b1030;font-weight:700">6.84e21 FLOPs · "10 days"</text>
+<text x="60" y="466" class="s">with MFU 0.40 (SOLUTION)</text>
+<rect x="60" y="476" width="120" height="28" rx="4" fill="#4ade80" fill-opacity=".85"/><text x="190" y="495" class="m" style="font-size:13px;fill:#4ade80">2.73e21</text>
+<text x="60" y="534" class="s m" style="fill:#fca5a5">10-day plan → really 25 days</text>
+<text x="60" y="570" class="s m" style="fill:#e0e7ff">train ≈ 6 · N · D</text>
+<text x="60" y="594" class="s m" style="fill:#e0e7ff">GPT-3: 6·175B·300B = 3.15e23</text>
+<text x="60" y="618" class="s m" style="fill:#e0e7ff">serve ≈ 2 · N per token</text>
+<text x="60" y="650" class="s" style="font-size:13px">MFU = tokens/s × 6N ÷ (GPUs × peak)</text>
+<rect x="420" y="330" width="370" height="350" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#38bdf8" stroke-opacity=".7" stroke-width="2"/>
+<text x="440" y="362" class="h" fill="#38bdf8" style="font-size:19px">2 · Power law (Kaplan 2020)</text>
+<line x1="460" y1="630" x2="760" y2="630" stroke="#c7d2fe" stroke-opacity=".5"/><line x1="460" y1="630" x2="460" y2="400" stroke="#c7d2fe" stroke-opacity=".5"/>
+<line x1="466.0000000000001" y1="440.29279224335676" x2="766.0000000000001" y2="600.9931789795452" stroke="#38bdf8" stroke-width="4"/>
+<circle cx="490.0" cy="453.0932096622198" r="7" fill="#ffd84a"/><text x="490.0" y="650" text-anchor="middle" class="s m">1B</text><text x="498.0" y="439.0932096622198" text-anchor="start" class="s m" style="fill:#ffd84a;font-size:13px">loss 2.376</text>
+<circle cx="610.0" cy="517.4759439245939" r="7" fill="#ffd84a"/><text x="610.0" y="650" text-anchor="middle" class="s m">10B</text><text x="618.0" y="503.47594392459393" text-anchor="start" class="s m" style="fill:#ffd84a;font-size:13px">loss 1.994</text>
+<circle cx="730.0" cy="581.7304714056389" r="7" fill="#ffd84a"/><text x="730.0" y="650" text-anchor="middle" class="s m">100B</text><text x="720.0" y="605.7304714056389" text-anchor="end" class="s m" style="fill:#ffd84a;font-size:13px">loss 1.674</text>
+<text x="464" y="404" class="s" style="font-size:12px">loss (log)</text><text x="468" y="622" class="s" style="font-size:12px">parameters (log) →</text>
+<text x="440" y="672" class="s m" style="font-size:13px;fill:#4ade80">10× params −16% · 10× tokens −20%</text>
+<rect x="810" y="330" width="370" height="350" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#818cf8" stroke-opacity=".7" stroke-width="2"/>
+<text x="830" y="362" class="h" fill="#818cf8" style="font-size:19px">3 · Chinchilla + serving</text>
+<rect x="985.6456820784765" y="493.1428571428569" width="89.1910094205341" height="81.4285714285711" fill="#4ade80" fill-opacity=".12"/>
+<polyline fill="none" stroke="#818cf8" stroke-width="3" points="870.0,479.6 985.6,561.0 1035.1,542.0 1074.8,504.0 1140.0,400.9"/>
+<circle cx="1140.0" cy="400.9" r="7" fill="#ef4444"/><text x="1140.0" y="634" text-anchor="middle" class="s m" style="font-size:12px">13B</text><text x="1140.0" y="388.9" text-anchor="middle" class="s m" style="font-size:11px;fill:#ef4444">2.296</text>
+<circle cx="1074.8" cy="504.0" r="7" fill="#ffd84a"/><text x="1074.8" y="634" text-anchor="middle" class="s m" style="font-size:12px">7B</text><text x="1084.8" y="492.0" text-anchor="start" class="s m" style="font-size:11px;fill:#ffd84a">2.258</text>
+<circle cx="1035.1" cy="542.0" r="7" fill="#ffd84a"/><text x="1035.1" y="634" text-anchor="middle" class="s m" style="font-size:12px">4.8B</text><text x="1035.1" y="530.0" text-anchor="middle" class="s m" style="font-size:11px;fill:#ffd84a">2.244</text>
+<circle cx="985.6" cy="561.0" r="7" fill="#4ade80"/><text x="985.6" y="634" text-anchor="middle" class="s m" style="font-size:12px">3B</text><text x="985.6" y="583.0" text-anchor="middle" class="s m" style="font-size:11px;fill:#4ade80">2.237</text>
+<circle cx="870.0" cy="479.6" r="7" fill="#ffd84a"/><text x="870.0" y="634" text-anchor="middle" class="s m" style="font-size:12px">1B</text><text x="870.0" y="467.6" text-anchor="middle" class="s m" style="font-size:11px;fill:#ffd84a">2.267</text>
+<text x="830" y="398" class="s" style="font-size:13px">fitted loss at the SAME budget (2.73e21)</text>
+<text x="830" y="652" class="s m" style="font-size:12.5px;fill:#e0e7ff">13B·35B = 2.7 tok/param ✗ · 3B-7B within 1%</text>
+<text x="830" y="672" class="s m" style="font-size:12.5px;fill:#4ade80">pick 3B: 1.6× cheaper serving than 4.8B</text>
+<rect x="1200" y="330" width="370" height="350" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#f472b6" stroke-opacity=".7" stroke-width="2"/>
+<text x="1220" y="362" class="h" fill="#f472b6" style="font-size:19px">4 · Emergent or metric?</text>
+<line x1="1240" y1="620" x2="1550" y2="620" stroke="#c7d2fe" stroke-opacity=".5"/>
+<polyline fill="none" stroke="#4ade80" stroke-width="3" points="1250.0,550.0 1296.1,526.0 1346.7,500.0 1392.8,474.0 1443.3,450.0 1489.5,432.0 1540.0,420.0"/>
+<polyline fill="none" stroke="#ef4444" stroke-width="3" points="1250.0,609.5 1296.1,607.4 1346.7,599.9 1392.8,580.9 1443.3,544.5 1489.5,498.3 1540.0,455.2"/>
+<text x="1250.0" y="636" text-anchor="middle" class="s m" style="font-size:12px">0.1B</text>
+<text x="1346.7" y="636" text-anchor="middle" class="s m" style="font-size:12px">1B</text>
+<text x="1443.3" y="636" text-anchor="middle" class="s m" style="font-size:12px">10B</text>
+<text x="1540.0" y="636" text-anchor="middle" class="s m" style="font-size:12px">100B</text>
+<text x="1220" y="398" class="s" style="font-size:13px;fill:#4ade80">per-digit accuracy 30% → 95% (smooth)</text>
+<text x="1220" y="418" class="s" style="font-size:13px;fill:#ef4444">exact match = p⁵: 0.2% → 77.4% ("jump")</text>
+<text x="1220" y="652" class="s" style="font-size:13px">toy numbers · Wei 2022 vs Schaeffer 2023</text>
+<text x="1220" y="672" class="s m" style="font-size:12.5px;fill:#4ade80">track a continuous metric too</text>
+<text x="40" y="710" class="h" fill="#e0e7ff">What breaks → why → solution in code</text>
+<rect x="40" y="726" width="1520" height="34" rx="6" fill="#1e1b4b"/>
+<text x="54" y="749" class="t" style="font-weight:700;fill:#ffd84a">What breaks</text><text x="364" y="749" class="t" style="font-weight:700;fill:#ffd84a">Why</text><text x="814" y="749" class="t" style="font-weight:700;fill:#ffd84a">Solution in code</text>
+<rect x="40" y="762" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="787" class="t" style="fill:#fca5a5">run takes 25 days, not 10</text><text x="364" y="787" class="t" style="fill:#e0e7ff">planned with spec-sheet peak FLOPs</text><text x="814" y="787" class="m t" style="fill:#86efac">budget × MFU · measured_mfu() from a trial run</text>
+<rect x="40" y="804" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="829" class="t" style="fill:#fca5a5">13B model, weak loss</text><text x="364" y="829" class="t" style="fill:#e0e7ff">2.7 tokens / param: big model, little data</text><text x="814" y="829" class="m t" style="fill:#86efac">chinchilla_plan(): N = √(C/120), ~20 tokens / param</text>
+<rect x="40" y="846" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="871" class="t" style="fill:#fca5a5">&quot;2× model = 2× better&quot;</text><text x="364" y="871" class="t" style="fill:#e0e7ff">loss follows a power law</text><text x="814" y="871" class="m t" style="fill:#86efac">kaplan_loss(): −16% per 10× params, predict from small runs</text>
+<rect x="40" y="888" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="913" class="t" style="fill:#fca5a5">serving bill too high</text><text x="364" y="913" class="t" style="fill:#e0e7ff">Chinchilla optimises training, not serving</text><text x="814" y="913" class="m t" style="fill:#86efac">2N FLOPs/token · smaller model on more tokens (flat valley)</text>
+<rect x="40" y="930" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="955" class="t" style="fill:#fca5a5">not enough unique data</text><text x="364" y="955" class="t" style="fill:#e0e7ff">152B tokens needed, 40B available</text><text x="814" y="955" class="m t" style="fill:#86efac">epochs = 3.8 ≤ ~4 repeats</text>
+<rect x="40" y="972" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity=".8"/>
+<text x="54" y="997" class="t" style="fill:#fca5a5">ability &quot;appears suddenly&quot;</text><text x="364" y="997" class="t" style="fill:#e0e7ff">exact match = p^k hides smooth progress</text><text x="814" y="997" class="m t" style="fill:#86efac">log per-digit / per-token accuracy next to exact match</text>
+<text x="1560" y="1028" text-anchor="end" class="s" style="font-size:12px">@DecodeWithVipin1306 · code: scaling_laws.py</text>
+<rect width="1600" height="1040" fill="url(#vig)" pointer-events="none"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0ZmI2MjZkYi05NzViLTQ3ZjYtOTU0MC1jN2ZkNDE1YjBmNDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGQsVC2IFM9My+iYDSLCb10AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ZDM3YTU4NC0yZDlhLTQ0ZmYtYjRhNS1hNmEzMTBiMWIxNGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomSeIVP6tfCqqvWF0xNTYTwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggAkQwH65iwzRSULNgnalaqycfL2+Vsx7Tb7+BVe9556ukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHzv/xVNcsyENxish/V2ji4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHdcKDktkWBSe3a0pYr4KmQUNv2Mh+B6PYL3PorLgAhXZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTo9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRmYjYyNmRiLTk3NWItNDdmNi05NTQwLWM3ZmQ0MTViMGY0OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRhMmNkNTA4LWY4OGQtNDAxYS1iYjRmLWZmNjAwMmFhMjFiN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCACRDAfrmLDNFJQs2CdqVqrJx8vb5WzHtNvv4FV73nnq6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggz9CwEJ59KaAsijzk3AtyPpRApsf6hv5qPvvYAd4fEfWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg04yFM4gyyTW2P5B9HIIaGj7Bw5OJGZBocy5A2JRnrVl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQImjw5FobQNsMrXpfOma/S3qom+didrCsD5QIzEs3+LJLmkfodu8el0VsPab8+LAnlw7vzvAW4xbzAYyu4fsfBI=</c2pa:manifest></metadata></svg>
