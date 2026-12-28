@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity=".08"/></pattern>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+<style>.m{font-family:Consolas,'JetBrains Mono','DejaVu Sans Mono',monospace}.h{font-size:22px;font-weight:700}.t{font-size:16px;fill:#e0e7ff}.s{font-size:14px;fill:#c7d2fe}</style></defs>
+<rect width="1600" height="1160" fill="url(#bg)"/><rect width="1600" height="1160" fill="url(#grid)"/>
+<text x="50" y="62" class="h" fill="#ffd84a" style="font-size:34px">The training pipeline: architecture</text>
+<text x="50" y="92" class="s">Gen AI Masterclass · Episode 33 · from a raw web dump to a chat assistant: pretraining → SFT → preferences → RLHF or DPO</text>
+<rect x="40" y="112" width="590" height="26" rx="8" fill="#38bdf8" fill-opacity=".15"/>
+<text x="335" y="131" text-anchor="middle" class="s m" fill="#38bdf8" style="font-size:13px;font-weight:700">PRETRAINING  (knowledge · self-supervised · most compute)</text>
+<rect x="660" y="112" width="900" height="26" rx="8" fill="#fb923c" fill-opacity=".15"/>
+<text x="1110" y="131" text-anchor="middle" class="s m" fill="#fb923c" style="font-size:13px;font-weight:700">POST-TRAINING  (behaviour · human-written answers and preferences)</text>
+<rect x="40" y="158" width="195" height="128" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#94a3b8" stroke-width="3"/>
+<text x="137.5" y="190" text-anchor="middle" class="h m" fill="#94a3b8" style="font-size:18px">Raw web</text>
+<text x="137.5" y="218" text-anchor="middle" class="s" style="font-size:13.5px">Common Crawl style</text>
+<text x="137.5" y="239" text-anchor="middle" class="s" style="font-size:13.5px">dupes, ads, menus,</text>
+<text x="137.5" y="260" text-anchor="middle" class="s" style="font-size:13.5px">junk, PII</text>
+<rect x="255" y="158" width="180" height="128" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="345.0" y="190" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:18px">Clean + dedup</text>
+<text x="345.0" y="218" text-anchor="middle" class="s" style="font-size:13.5px">exact hash dedup</text>
+<text x="345.0" y="239" text-anchor="middle" class="s" style="font-size:13.5px">near dedup (Jaccard)</text>
+<text x="345.0" y="260" text-anchor="middle" class="s" style="font-size:13.5px">quality filters</text>
+<rect x="455" y="158" width="190" height="128" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#818cf8" stroke-width="3"/>
+<text x="550.0" y="190" text-anchor="middle" class="h m" fill="#818cf8" style="font-size:18px">Pretraining</text>
+<text x="550.0" y="218" text-anchor="middle" class="s" style="font-size:13.5px">target = next token</text>
+<text x="550.0" y="239" text-anchor="middle" class="s" style="font-size:13.5px">cross-entropy loss</text>
+<text x="550.0" y="260" text-anchor="middle" class="s" style="font-size:13.5px">→ BASE model</text>
+<rect x="665" y="158" width="185" height="128" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="757.5" y="190" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:18px">SFT</text>
+<text x="757.5" y="218" text-anchor="middle" class="s" style="font-size:13.5px">chat template pairs</text>
+<text x="757.5" y="239" text-anchor="middle" class="s" style="font-size:13.5px">loss on assistant</text>
+<text x="757.5" y="260" text-anchor="middle" class="s" style="font-size:13.5px">tokens only</text>
+<rect x="870" y="158" width="190" height="128" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="3"/>
+<text x="965.0" y="190" text-anchor="middle" class="h m" fill="#ffd84a" style="font-size:18px">Preferences</text>
+<text x="965.0" y="218" text-anchor="middle" class="s" style="font-size:13.5px">chosen vs rejected</text>
+<text x="965.0" y="239" text-anchor="middle" class="s" style="font-size:13.5px">pairs from labellers</text>
+<text x="965.0" y="260" text-anchor="middle" class="s" style="font-size:13.5px">(teachers)</text>
+<rect x="1080" y="158" width="240" height="128" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#c084fc" stroke-width="3"/>
+<text x="1200.0" y="190" text-anchor="middle" class="h m" fill="#c084fc" style="font-size:18px">RLHF  or  DPO</text>
+<text x="1200.0" y="218" text-anchor="middle" class="s" style="font-size:13.5px">RM + PPO + KL</text>
+<text x="1200.0" y="239" text-anchor="middle" class="s" style="font-size:13.5px">or one DPO loss</text>
+<text x="1200.0" y="260" text-anchor="middle" class="s" style="font-size:13.5px">on the pairs</text>
+<rect x="1340" y="158" width="220" height="128" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="1450.0" y="190" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:18px">Chat model</text>
+<text x="1450.0" y="218" text-anchor="middle" class="s" style="font-size:13.5px">answers, follows</text>
+<text x="1450.0" y="239" text-anchor="middle" class="s" style="font-size:13.5px">instructions,</text>
+<text x="1450.0" y="260" text-anchor="middle" class="s" style="font-size:13.5px">stops at &lt;end&gt;</text>
+<line x1="238" y1="222.0" x2="251" y2="222.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="438" y1="222.0" x2="451" y2="222.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="648" y1="222.0" x2="661" y2="222.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="853" y1="222.0" x2="866" y2="222.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="1063" y1="222.0" x2="1076" y2="222.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="1323" y1="222.0" x2="1336" y2="222.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M757.5 290 C757.5 336 1200.0 336 1200.0 292" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arm)"/>
+<text x="978.75" y="352" text-anchor="middle" class="s m" fill="#4ade80">SFT model = reference: KL penalty keeps the new model close to it</text>
+<text x="550.0" y="312" text-anchor="middle" class="s m" fill="#818cf8" style="font-size:13px">Llama 3: over 15T tokens</text>
+<rect x="40" y="392" width="370" height="330" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#38bdf8" stroke-opacity=".7" stroke-width="2"/>
+<text x="60" y="424" class="h" fill="#38bdf8" style="font-size:19px">1 · Clean the web dump</text>
+<rect x="423" y="392" width="370" height="330" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#818cf8" stroke-opacity=".7" stroke-width="2"/>
+<text x="443" y="424" class="h" fill="#818cf8" style="font-size:19px">2 · Pretraining: next token</text>
+<rect x="806" y="392" width="370" height="330" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#fb923c" stroke-opacity=".7" stroke-width="2"/>
+<text x="826" y="424" class="h" fill="#fb923c" style="font-size:19px">3 · SFT: mask the question</text>
+<rect x="1190" y="392" width="370" height="330" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#c084fc" stroke-opacity=".7" stroke-width="2"/>
+<text x="1210" y="424" class="h" fill="#c084fc" style="font-size:19px">4 · Preferences: RM, RLHF, DPO</text>
+<text x="60" y="466" class="s m" style="font-size:13px">raw pages</text>
+<rect x="170" y="450" width="200.0" height="22" fill="#38bdf8" fill-opacity=".85"/>
+<text x="376.0" y="466" class="s m" fill="#38bdf8" style="font-size:13px">440</text>
+<text x="60" y="508" class="s m" style="font-size:13px">exact dedup</text>
+<rect x="170" y="492" width="106.8" height="22" fill="#38bdf8" fill-opacity=".85"/>
+<text x="282.8181818181818" y="508" class="s m" fill="#38bdf8" style="font-size:13px">235</text>
+<text x="60" y="550" class="s m" style="font-size:13px">near dedup</text>
+<rect x="170" y="534" width="61.8" height="22" fill="#38bdf8" fill-opacity=".85"/>
+<text x="237.8181818181818" y="550" class="s m" fill="#38bdf8" style="font-size:13px">136</text>
+<text x="60" y="592" class="s m" style="font-size:13px">filters</text>
+<rect x="170" y="576" width="60.9" height="22" fill="#38bdf8" fill-opacity=".85"/>
+<text x="236.9090909090909" y="592" class="s m" fill="#38bdf8" style="font-size:13px">134</text>
+<text x="60" y="638" class="s" style="font-size:13px">coaching-ad share of tokens</text>
+<text x="60" y="662" class="s m" fill="#4ade80" style="font-size:15px">raw 30%  →  clean 0.4%</text>
+<text x="60" y="688" class="s" style="font-size:13px">new docs that are the ad (model output):</text>
+<text x="60" y="710" class="s m" fill="#4ade80" style="font-size:13px">raw-trained 39%  ·  clean-trained 1%</text>
+<rect x="443" y="448" width="62" height="28" rx="6" fill="#818cf8" fill-opacity=".25" stroke="#818cf8"/>
+<text x="474" y="467" text-anchor="middle" class="s m" style="font-size:11.5px">triangle</text>
+<rect x="511" y="504" width="62" height="28" rx="6" fill="#4ade80" fill-opacity=".2" stroke="#4ade80"/>
+<text x="542" y="523" text-anchor="middle" class="s m" style="font-size:11.5px">ka</text>
+<line x1="474" y1="478" x2="538" y2="502" stroke="#818cf8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="511" y="448" width="62" height="28" rx="6" fill="#818cf8" fill-opacity=".25" stroke="#818cf8"/>
+<text x="542" y="467" text-anchor="middle" class="s m" style="font-size:11.5px">ka</text>
+<rect x="579" y="504" width="62" height="28" rx="6" fill="#4ade80" fill-opacity=".2" stroke="#4ade80"/>
+<text x="610" y="523" text-anchor="middle" class="s m" style="font-size:11.5px">area</text>
+<line x1="542" y1="478" x2="606" y2="502" stroke="#818cf8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="579" y="448" width="62" height="28" rx="6" fill="#818cf8" fill-opacity=".25" stroke="#818cf8"/>
+<text x="610" y="467" text-anchor="middle" class="s m" style="font-size:11.5px">area</text>
+<rect x="647" y="504" width="62" height="28" rx="6" fill="#4ade80" fill-opacity=".2" stroke="#4ade80"/>
+<text x="678" y="523" text-anchor="middle" class="s m" style="font-size:11.5px">half</text>
+<line x1="610" y1="478" x2="674" y2="502" stroke="#818cf8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="647" y="448" width="62" height="28" rx="6" fill="#818cf8" fill-opacity=".25" stroke="#818cf8"/>
+<text x="678" y="467" text-anchor="middle" class="s m" style="font-size:11.5px">half</text>
+<rect x="715" y="504" width="62" height="28" rx="6" fill="#4ade80" fill-opacity=".2" stroke="#4ade80"/>
+<text x="746" y="523" text-anchor="middle" class="s m" style="font-size:11.5px">into</text>
+<line x1="678" y1="478" x2="742" y2="502" stroke="#818cf8" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="715" y="448" width="62" height="28" rx="6" fill="#818cf8" fill-opacity=".25" stroke="#818cf8"/>
+<text x="746" y="467" text-anchor="middle" class="s m" style="font-size:11.5px">into</text>
+<text x="443" y="556" class="s m" fill="#e0e7ff" style="font-size:13px">inputs = tokens[:-1] · targets = tokens[1:]</text>
+<text x="443" y="580" class="s" style="font-size:13px">labels are free: 11 tokens → 10 examples</text>
+<text x="443" y="614" class="s m" style="font-size:13px">loss before 5.26 (= ln 192, guessing)</text>
+<text x="443" y="636" class="s m" fill="#4ade80" style="font-size:13px">loss after  0.57</text>
+<text x="443" y="672" class="s" style="font-size:13px">BASE model, asked a question:</text>
+<text x="443" y="694" class="s m" fill="#fca5a5" style="font-size:13px">next exam question 84/100 · answers 0</text>
+<text x="443" y="714" class="s" style="font-size:12px">(a document completer, not an assistant)</text>
+<rect x="826" y="448" width="66" height="30" rx="6" fill="#64748b" fill-opacity=".25" stroke="#64748b"/>
+<text x="859.0" y="468" text-anchor="middle" class="s m" style="font-size:12px">&lt;user&gt;</text>
+<text x="859.0" y="498" text-anchor="middle" class="s m" fill="#64748b" style="font-size:12px">mask 0</text>
+<rect x="896" y="448" width="84" height="30" rx="6" fill="#64748b" fill-opacity=".25" stroke="#64748b"/>
+<text x="938.0" y="468" text-anchor="middle" class="s m" style="font-size:12px">question ?</text>
+<text x="938.0" y="498" text-anchor="middle" class="s m" fill="#64748b" style="font-size:12px">mask 0</text>
+<rect x="984" y="448" width="90" height="30" rx="6" fill="#64748b" fill-opacity=".25" stroke="#64748b"/>
+<text x="1029.0" y="468" text-anchor="middle" class="s m" style="font-size:12px">&lt;assistant&gt;</text>
+<text x="1029.0" y="498" text-anchor="middle" class="s m" fill="#64748b" style="font-size:12px">mask 0</text>
+<rect x="1078" y="448" width="94" height="30" rx="6" fill="#4ade80" fill-opacity=".25" stroke="#4ade80"/>
+<text x="1125.0" y="468" text-anchor="middle" class="s m" style="font-size:12px">answer &lt;end&gt;</text>
+<text x="1125.0" y="498" text-anchor="middle" class="s m" fill="#4ade80" style="font-size:12px">mask 1</text>
+<text x="826" y="532" class="s m" fill="#e0e7ff" style="font-size:13px">loss = (ce * mask).sum() / mask.sum()</text>
+<text x="826" y="568" class="s" style="font-size:13px">writes the student's question by itself:</text>
+<text x="826" y="590" class="s m" fill="#4ade80" style="font-size:14px">full loss 98/100  →  masked 2/100</text>
+<text x="826" y="626" class="s" style="font-size:13px">answers the question straight away:</text>
+<text x="826" y="648" class="s m" fill="#4ade80" style="font-size:14px">base 0/100  →  after SFT 98/100</text>
+<text x="826" y="684" class="s" style="font-size:12.5px">InstructGPT SFT: ~13k prompts · LIMA: 1,000</text>
+<text x="826" y="706" class="s m" fill="#4ade80" style="font-size:12.5px">TRL: SFTConfig(assistant_only_loss=True)</text>
+<text x="1210" y="452" class="s m" fill="#e0e7ff" style="font-size:13px">RM loss = -log σ(r_chosen − r_rejected)</text>
+<text x="1210" y="474" class="s" style="font-size:12.5px">toy RM: +1.98 if correct, +0.59 per 10 words</text>
+<text x="1210" y="504" class="s" style="font-size:13px">reward hacking (pad with filler words):</text>
+<text x="1210" y="532" class="s m" style="font-size:12px">reward</text>
+<text x="1320" y="532" class="s m" fill="#ffd84a" style="font-size:13px">2.69  →  7.43</text>
+<text x="1210" y="562" class="s m" style="font-size:12px">true quality</text>
+<text x="1320" y="562" class="s m" fill="#ef4444" style="font-size:13px">2  →  -6</text>
+<text x="1210" y="596" class="s m" fill="#4ade80" style="font-size:12px">KL penalty β=1: 2.9 filler words, quality 1.71</text>
+<text x="1210" y="632" class="s m" fill="#e0e7ff" style="font-size:12px">DPO loss = -log σ(β[(log πw − log πref,w)</text>
+<text x="1302" y="650" class="s m" fill="#e0e7ff" style="font-size:12px">− (log πl − log πref,l)])</text>
+<text x="1210" y="678" class="s" style="font-size:12.5px">no reward model, no RL loop: 0.693 → 0.431</text>
+<text x="1210" y="702" class="s m" fill="#4ade80" style="font-size:13px">P(correct+steps) 12.5% → 97%</text>
+<text x="40" y="752" class="h" fill="#e0e7ff">What breaks → why → solution in code</text>
+<rect x="40" y="768" width="1520" height="38" rx="6" fill="#2a2f6a" fill-opacity=".7"/>
+<text x="54" y="793" class="t" fill="#ffd84a" style="font-weight:700">What breaks</text>
+<text x="400" y="793" class="t" fill="#ffd84a" style="font-weight:700">Why</text>
+<text x="860" y="793" class="t" fill="#ffd84a" style="font-weight:700">Solution in code</text>
+<rect x="40" y="810" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="835" class="t" fill="#fca5a5">model keeps writing the coaching ad</text>
+<text x="400" y="835" class="t">30% of raw tokens are one copied ad</text>
+<text x="860" y="835" class="t m" fill="#4ade80">md5 dedup + shingle Jaccard ≥ 0.6 + quality filters</text>
+<rect x="40" y="852" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="877" class="t" fill="#fca5a5">no labels for trillions of tokens</text>
+<text x="400" y="877" class="t">humans can't label the web</text>
+<text x="860" y="877" class="t m" fill="#4ade80">self-supervised: targets = tokens[1:]</text>
+<rect x="40" y="894" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="919" class="t" fill="#fca5a5">asked a question, writes the next question</text>
+<text x="400" y="919" class="t">base model = document completer</text>
+<text x="860" y="919" class="t m" fill="#4ade80">SFT on chat-template Q&amp;A pairs</text>
+<rect x="40" y="936" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="961" class="t" fill="#fca5a5">SFT model writes the student's question</text>
+<text x="400" y="961" class="t">loss on user tokens too</text>
+<text x="860" y="961" class="t m" fill="#4ade80">mask: loss only on assistant tokens</text>
+<rect x="40" y="978" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="1003" class="t" fill="#fca5a5">many valid answers, which is better?</text>
+<text x="400" y="1003" class="t">writing perfect answers is costly</text>
+<text x="860" y="1003" class="t m" fill="#4ade80">preference pairs + Bradley-Terry reward model</text>
+<rect x="40" y="1020" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="1045" class="t" fill="#fca5a5">reward up, quality down (padding)</text>
+<text x="400" y="1045" class="t">RM learned 'longer = better'</text>
+<text x="860" y="1045" class="t m" fill="#4ade80">KL penalty β · length-balanced preference data</text>
+<rect x="40" y="1062" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="1087" class="t" fill="#fca5a5">RLHF is heavy (4 models + sampling)</text>
+<text x="400" y="1087" class="t">policy, reference, reward, value models</text>
+<text x="860" y="1087" class="t m" fill="#4ade80">DPO: one loss on the pairs (TRL DPOTrainer)</text>
+<text x="1560" y="1146" text-anchor="end" class="s" style="font-size:13px">@DecodeWithVipin1306 · code: training_pipeline.py</text>
+<rect width="1600" height="1160" fill="url(#vig)" pointer-events="none"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphODdkZDM4Yy04ZjFhLTQ1NWQtYTdiYS1hNTUxZWZhNDI0MDcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOS/43yMR+DaKddQAv2/vw4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0NGExOTQwZS1kMGMxLTRkZTUtYjliZC0zNGNlZDBhNmRmMGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNochbPJK5k7qbRtOXAi1qjXgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggXTpeljth8+dlzADak6gRzwmvc2UHiEg8M+Ky7Uw8rmKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBWJO8DCUQSCVd8IJwdXTnsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGbDGDo1jwB8vd6Nt2cEE2+Ko9x8GTFyTkz8Qg7BHW9qZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUlwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE4N2RkMzhjLThmMWEtNDU1ZC1hN2JhLWE1NTFlZmE0MjQwNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI1NTRmNjc2LTA4MzYtNGYwMy04N2RkLTAyYTkyNjhlNmFlOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBdOl6WO2Hz52XMANqTqBHPCa9zZQeISDwz4rLtTDyuYqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggNogXjh/xrtWgESvOkCU2/V3Y8TBpzqx1kv9U4VuC7gyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFqOHLe3ApB+6hvkmX+yJcY+UftY/T01r4l1epmkMdR50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQG6HoECDeLc+n6FaEQbyclrbP7W69VL9mi+VLvOzNnavyi+rALNnthUoRU/ayontJHa8jYAEcYYoED8YAaFjczo=</c2pa:manifest></metadata></svg>
