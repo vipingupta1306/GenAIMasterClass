@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity=".08"/></pattern>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+<style>.m{font-family:Consolas,'JetBrains Mono','DejaVu Sans Mono',monospace}.h{font-size:22px;font-weight:700}.t{font-size:16px;fill:#e0e7ff}.s{font-size:14px;fill:#c7d2fe}</style></defs>
+<rect width="1600" height="1160" fill="url(#bg)"/><rect width="1600" height="1160" fill="url(#grid)"/>
+<text x="50" y="62" class="h" fill="#ffd84a" style="font-size:34px">LoRA and QLoRA: architecture</text>
+<text x="50" y="92" class="s">Gen AI Masterclass · Episode 35 · Rohan fine-tunes a 7B model for his doubt-solving app: freeze W, train a tiny low-rank adapter B·A, store the base in 4-bit</text>
+<rect x="40" y="200" width="200" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="140.0" y="232" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:19px">Input x</text>
+<text x="140.0" y="258" text-anchor="middle" class="s">hidden state</text>
+<text x="140.0" y="279" text-anchor="middle" class="s">from the layer below</text>
+<text x="140.0" y="300" text-anchor="middle" class="s">(d = 4096)</text>
+<rect x="330" y="125" width="470" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="565.0" y="157" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:19px">Frozen W  (d × k)</text>
+<text x="565.0" y="183" text-anchor="middle" class="s">pretrained weight, requires_grad = False</text>
+<text x="565.0" y="204" text-anchor="middle" class="s">QLoRA: stored in 4-bit NF4 + double quant</text>
+<text x="565.0" y="225" text-anchor="middle" class="s">dequantized to bf16 only for compute</text>
+<rect x="330" y="275" width="215" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#c084fc" stroke-width="3"/>
+<text x="437.5" y="307" text-anchor="middle" class="h m" fill="#c084fc" style="font-size:19px">A  (r × k)</text>
+<text x="437.5" y="333" text-anchor="middle" class="s">down-projection</text>
+<text x="437.5" y="354" text-anchor="middle" class="s">random init</text>
+<text x="437.5" y="375" text-anchor="middle" class="s">r = 8</text>
+<rect x="585" y="275" width="215" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="692.5" y="307" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:19px">B  (d × r)</text>
+<text x="692.5" y="333" text-anchor="middle" class="s">up-projection</text>
+<text x="692.5" y="354" text-anchor="middle" class="s">ZERO init</text>
+<text x="692.5" y="375" text-anchor="middle" class="s">→ starts as no-op</text>
+<rect x="900" y="200" width="190" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="3"/>
+<text x="995.0" y="232" text-anchor="middle" class="h m" fill="#ffd84a" style="font-size:19px">+  sum</text>
+<text x="995.0" y="258" text-anchor="middle" class="s">W·x + (α/r)·B·A·x</text>
+<text x="995.0" y="279" text-anchor="middle" class="s">scale α/r</text>
+<text x="995.0" y="300" text-anchor="middle" class="s">e.g. 16/8 = 2</text>
+<rect x="1180" y="200" width="180" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#818cf8" stroke-width="3"/>
+<text x="1270.0" y="232" text-anchor="middle" class="h m" fill="#818cf8" style="font-size:19px">Output h</text>
+<text x="1270.0" y="258" text-anchor="middle" class="s">same shape</text>
+<text x="1270.0" y="279" text-anchor="middle" class="s">as before</text>
+<text x="1270.0" y="300" text-anchor="middle" class="s">→ next layer</text>
+<rect x="1400" y="125" width="170" height="270" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb7185" stroke-width="3"/>
+<text x="1485.0" y="157" text-anchor="middle" class="h m" fill="#fb7185" style="font-size:19px">Adapters</text>
+<text x="1485.0" y="183" text-anchor="middle" class="s">rohan-lora</text>
+<text x="1485.0" y="204" text-anchor="middle" class="s">8.4 MB</text>
+<text x="1485.0" y="225" text-anchor="middle" class="s"></text>
+<text x="1485.0" y="246" text-anchor="middle" class="s">merge for</text>
+<text x="1485.0" y="267" text-anchor="middle" class="s">serving:</text>
+<text x="1485.0" y="288" text-anchor="middle" class="s">W + (α/r)·B·A</text>
+<text x="1485.0" y="309" text-anchor="middle" class="s">or swap per</text>
+<text x="1485.0" y="330" text-anchor="middle" class="s">customer</text>
+<line x1="243" y1="245" x2="326" y2="190" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="243" y1="275" x2="326" y2="330" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="548" y1="335" x2="581" y2="335" stroke="#4ade80" stroke-width="3" marker-end="url(#arm)"/>
+<line x1="803" y1="185" x2="896" y2="245" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="803" y1="335" x2="896" y2="280" stroke="#4ade80" stroke-width="3" marker-end="url(#arm)"/>
+<line x1="1093" y1="260" x2="1176" y2="260" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<text x="565" y="430" text-anchor="middle" class="s m" fill="#4ade80">only A and B get gradients + Adam states</text>
+<text x="565" y="452" text-anchor="middle" class="s" style="font-size:13px">Llama-2-7B, r=8 on q_proj, v_proj: 4,194,304 trainable of 6,738,415,616 = 0.062%</text>
+<rect x="40" y="480" width="370" height="300" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#ef4444" stroke-opacity=".7" stroke-width="2"/>
+<text x="60" y="512" class="h" fill="#ef4444" style="font-size:19px">1 · Memory for a 7B fine-tune</text>
+<rect x="423" y="480" width="370" height="300" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#38bdf8" stroke-opacity=".7" stroke-width="2"/>
+<text x="443" y="512" class="h" fill="#38bdf8" style="font-size:19px">2 · Low rank: B·A instead of ΔW</text>
+<rect x="806" y="480" width="370" height="300" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#ffd84a" stroke-opacity=".7" stroke-width="2"/>
+<text x="826" y="512" class="h" fill="#ffd84a" style="font-size:19px">3 · Rank r (toy, Rohan's task)</text>
+<rect x="1190" y="480" width="370" height="300" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#4ade80" stroke-opacity=".7" stroke-width="2"/>
+<text x="1210" y="512" class="h" fill="#4ade80" style="font-size:19px">4 · Catastrophic forgetting (toy)</text>
+<text x="60" y="550" class="s m" style="font-size:13px">Full FT (16-bit)</text>
+<rect x="60" y="558" width="300.0" height="22" fill="#ef4444" fill-opacity=".85"/>
+<text x="354.0" y="574" text-anchor="end" class="s m" fill="#0b1030" style="font-size:13px;font-weight:700">80.9 GB</text>
+<text x="60" y="608" class="s m" style="font-size:13px">LoRA (16-bit base)</text>
+<rect x="60" y="616" width="50.2" height="22" fill="#fb923c" fill-opacity=".85"/>
+<text x="116.24721878862793" y="632"  class="s m" fill="#fb923c" style="font-size:13px;font-weight:700">13.6 GB</text>
+<text x="60" y="666" class="s m" style="font-size:13px">QLoRA (NF4 base)</text>
+<rect x="60" y="674" width="13.2" height="22" fill="#4ade80" fill-opacity=".85"/>
+<text x="79.16440049443757" y="690"  class="s m" fill="#4ade80" style="font-size:13px;font-weight:700">3.6 GB</text>
+<text x="60" y="730" class="s" style="font-size:13px">weights + grads + Adam (12 bytes/param in full FT)</text>
+<text x="60" y="752" class="s m" fill="#fca5a5" style="font-size:13px">80 GB A100: full FT does not fit</text>
+<text x="443" y="546" class="s m" fill="#c7d2fe" style="font-size:13px">one 4096 × 4096 matrix</text>
+<text x="443" y="570" class="s m" fill="#c7d2fe" style="font-size:13px">full ΔW: 16,777,216 params</text>
+<text x="443" y="594" class="s m" fill="#c7d2fe" style="font-size:13px">LoRA r=8: B(4096×8)·A(8×4096)</text>
+<text x="443" y="618" class="s m" fill="#4ade80" style="font-size:13px">= 65,536 params → 256× fewer</text>
+<text x="443" y="642" class="s m" fill="#c7d2fe" style="font-size:13px"></text>
+<text x="443" y="666" class="s m" fill="#c7d2fe" style="font-size:13px">toy full fine-tune, ΔW (128×128):</text>
+<text x="443" y="690" class="s m" fill="#c7d2fe" style="font-size:13px">energy in top 4 / 8 / 16 directions</text>
+<text x="443" y="714" class="s m" fill="#4ade80" style="font-size:13px">65.5% / 86.8% / 93.5%</text>
+<text x="443" y="738" class="s m" fill="#4ade80" style="font-size:13px">→ the update is nearly low-rank</text>
+<text x="443" y="768" class="s m" fill="#e0e7ff" style="font-size:14px">W' = W + (α/r) · B · A</text>
+<rect x="830" y="657.0" width="38" height="63.0" fill="#ffd84a" fill-opacity=".85"/>
+<text x="849" y="651.0" text-anchor="middle" class="s m" fill="#ffd84a" style="font-size:12px">80.5</text>
+<text x="849" y="738" text-anchor="middle" class="s m" style="font-size:12px">r=1</text>
+<rect x="886" y="615.0" width="38" height="105.0" fill="#ffd84a" fill-opacity=".85"/>
+<text x="905" y="609.0" text-anchor="middle" class="s m" fill="#ffd84a" style="font-size:12px">87.5</text>
+<text x="905" y="738" text-anchor="middle" class="s m" style="font-size:12px">r=2</text>
+<rect x="942" y="596.4" width="38" height="123.6" fill="#ffd84a" fill-opacity=".85"/>
+<text x="961" y="590.4" text-anchor="middle" class="s m" fill="#ffd84a" style="font-size:12px">90.6</text>
+<text x="961" y="738" text-anchor="middle" class="s m" style="font-size:12px">r=4</text>
+<rect x="998" y="578.4" width="38" height="141.6" fill="#4ade80" fill-opacity=".85"/>
+<text x="1017" y="572.4" text-anchor="middle" class="s m" fill="#4ade80" style="font-size:12px">93.6</text>
+<text x="1017" y="738" text-anchor="middle" class="s m" style="font-size:12px">r=8</text>
+<rect x="1054" y="579.0" width="38" height="141.0" fill="#ffd84a" fill-opacity=".85"/>
+<text x="1073" y="573.0" text-anchor="middle" class="s m" fill="#ffd84a" style="font-size:12px">93.5</text>
+<text x="1073" y="738" text-anchor="middle" class="s m" style="font-size:12px">r=16</text>
+<rect x="1110" y="579.0" width="38" height="141.0" fill="#ffd84a" fill-opacity=".85"/>
+<text x="1129" y="573.0" text-anchor="middle" class="s m" fill="#ffd84a" style="font-size:12px">93.5</text>
+<text x="1129" y="738" text-anchor="middle" class="s m" style="font-size:12px">r=32</text>
+<text x="826" y="536" class="s" style="font-size:13px">% correct; full fine-tune 92.1% (axis from 70%)</text>
+<text x="826" y="764" class="s m" fill="#4ade80" style="font-size:13px">r=8 enough · r=32 adds nothing</text>
+<text x="1210" y="558" class="s m" style="font-size:12px">base</text>
+<rect x="1310" y="542" width="182.8" height="22" fill="#818cf8" fill-opacity=".85"/>
+<text x="1498.8" y="558" class="s m" fill="#818cf8" style="font-size:12px">91.4%</text>
+<text x="1210" y="598" class="s m" style="font-size:12px">full FT</text>
+<rect x="1310" y="582" width="55.4" height="22" fill="#ef4444" fill-opacity=".85"/>
+<text x="1371.4" y="598" class="s m" fill="#ef4444" style="font-size:12px">27.7%</text>
+<text x="1210" y="638" class="s m" style="font-size:12px">LoRA on</text>
+<rect x="1310" y="622" width="50.8" height="22" fill="#fb923c" fill-opacity=".85"/>
+<text x="1366.8" y="638" class="s m" fill="#fb923c" style="font-size:12px">25.4%</text>
+<text x="1210" y="678" class="s m" style="font-size:12px">adapter off</text>
+<rect x="1310" y="662" width="182.8" height="22" fill="#4ade80" fill-opacity=".85"/>
+<text x="1498.8" y="678" class="s m" fill="#4ade80" style="font-size:12px">91.4%</text>
+<text x="1210" y="718" class="s m" style="font-size:12px">LoRA+replay</text>
+<rect x="1310" y="702" width="163.2" height="22" fill="#4ade80" fill-opacity=".85"/>
+<text x="1479.2" y="718" class="s m" fill="#4ade80" style="font-size:12px">81.6%</text>
+<text x="1210" y="752" class="s" style="font-size:13px">old-task accuracy after training on new data</text>
+<text x="40" y="812" class="h" fill="#e0e7ff">What breaks → why → solution in code</text>
+<rect x="40" y="828" width="1520" height="38" rx="6" fill="#2a2f6a" fill-opacity=".7"/>
+<text x="54" y="853" class="t" fill="#ffd84a" style="font-weight:700">What breaks</text>
+<text x="370" y="853" class="t" fill="#ffd84a" style="font-weight:700">Why</text>
+<text x="800" y="853" class="t" fill="#ffd84a" style="font-weight:700">Solution in code</text>
+<rect x="40" y="870" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="895" class="t" fill="#fca5a5">7B fine-tune: out of memory</text>
+<text x="370" y="895" class="t">12 bytes/param: weights + grads + Adam</text>
+<text x="800" y="895" class="t m" fill="#4ade80">LoraConfig(r=8, target_modules=["q_proj","v_proj"])</text>
+<rect x="40" y="912" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="937" class="t" fill="#fca5a5">13.5 GB copy per customer</text>
+<text x="370" y="937" class="t">full fine-tune saves every weight</text>
+<text x="800" y="937" class="t m" fill="#4ade80">model.save_pretrained(...) → adapter only, 8.4 MB</text>
+<rect x="40" y="954" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="979" class="t" fill="#fca5a5">old skills lost (forgetting)</text>
+<text x="370" y="979" class="t">all weights pushed to the new data</text>
+<text x="800" y="979" class="t m" fill="#4ade80">freeze base, detach adapter; mix ~25% old data</text>
+<rect x="40" y="996" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="1021" class="t" fill="#fca5a5">extra latency at inference</text>
+<text x="370" y="1021" class="t">two paths: W·x and B·A·x</text>
+<text x="800" y="1021" class="t m" fill="#4ade80">merge_and_unload(): W + (α/r)·B·A</text>
+<rect x="40" y="1038" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="1063" class="t" fill="#fca5a5">base alone too big for the GPU</text>
+<text x="370" y="1063" class="t">16-bit base = 2 bytes/param</text>
+<text x="800" y="1063" class="t m" fill="#4ade80">BitsAndBytesConfig(load_in_4bit, nf4, double_quant)</text>
+<rect x="40" y="1080" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="1105" class="t" fill="#fca5a5">memory spike crashes training</text>
+<text x="370" y="1105" class="t">memory spikes on long-sequence batches</text>
+<text x="800" y="1105" class="t m" fill="#4ade80">optim="paged_adamw_8bit" (paged optimizer)</text>
+<text x="1560" y="1146" text-anchor="end" class="s" style="font-size:13px">@DecodeWithVipin1306 · code: lora_qlora.py · LoRA: Hu et al. 2021 · QLoRA: Dettmers et al. 2023</text>
+<rect width="1600" height="1160" fill="url(#vig)" pointer-events="none"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4NDAzNWE5YS02ZWIwLTQzOTAtODZmZC01MmQyM2ViNmQwMDEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaF9lFJqY2r/yep0LvYN1MbQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMzIwMDA5MC02ZDYxLTQxODgtOTNiMC05ZTNlMmFkNzYxYTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomiClHJseIvOcUnv5XM2kcgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVFIrZbzCQmt5iKhHdzgNhjmlnNbTOXeDeswVWyZLCaekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDYt+4L5zodsuCvU0VXoH6IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEKdKS0dJJqvBUQm0PLsiFZKjYG/1qhv5WXKnF1TTX4gZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTxCZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg0MDM1YTlhLTZlYjAtNDM5MC04NmZkLTUyZDIzZWI2ZDAwMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIzYTBmOTc3LThiZmMtNGZhMC05MjQ3LWFjOTY1OTcyN2Q4MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBUUitlvMJCa3mIqEd3OA2GOaWc1tM5d4N6zBVbJksJp6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg9vZFaY5rJn9/rOa7/9BoBON8V7avvpQhf8zJpaOgSLyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg1cVM+4x0tCy04dqlDaPFJCwvvInpRhtGz7TOVDF+/vt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJOQOjJjin2orVUfxmxPkFaeJc+ywzHUtcdn8xvTkTPpo1xGYI/s/bM9TKau60VAOWkla+cg9Vxmx7YwQpG55j8=</c2pa:manifest></metadata></svg>
