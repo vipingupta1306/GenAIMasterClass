@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity=".08"/></pattern>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f472b6"/></marker>
+<style>.m{font-family:Consolas,'JetBrains Mono','DejaVu Sans Mono',monospace}.h{font-size:22px;font-weight:700}.t{font-size:16px;fill:#e0e7ff}.s{font-size:14px;fill:#c7d2fe}</style></defs>
+<rect width="1600" height="1160" fill="url(#bg)"/><rect width="1600" height="1160" fill="url(#grid)"/>
+<text x="50" y="62" class="h" fill="#ffd84a" style="font-size:34px">Prompting vs RAG vs fine-tuning: architecture</text>
+<text x="50" y="92" class="s">Gen AI Masterclass · Episode 34 · Rohan's doubt app: behaviour goes in the prompt (or the weights), knowledge comes from retrieval</text>
+<rect x="40" y="170" width="240" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="160.0" y="202" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:19px">Student doubt</text>
+<text x="160.0" y="230" text-anchor="middle" class="s">"Batch B ka mock</text>
+<text x="160.0" y="251" text-anchor="middle" class="s">test kab hai?"</text>
+<text x="160.0" y="272" text-anchor="middle" class="s">+ maths doubts</text>
+<rect x="330" y="170" width="240" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="450.0" y="202" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:19px">Prompt builder</text>
+<text x="450.0" y="230" text-anchor="middle" class="s">system prompt: rules</text>
+<text x="450.0" y="251" text-anchor="middle" class="s">few-shot examples</text>
+<text x="450.0" y="272" text-anchor="middle" class="s">= BEHAVIOUR, cheap</text>
+<rect x="620" y="170" width="260" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="750.0" y="202" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:19px">Retriever</text>
+<text x="750.0" y="230" text-anchor="middle" class="s">vector index (notices)</text>
+<text x="750.0" y="251" text-anchor="middle" class="s">top-k by cosine</text>
+<text x="750.0" y="272" text-anchor="middle" class="s">= KNOWLEDGE, fresh</text>
+<rect x="940" y="170" width="260" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="3"/>
+<text x="1070.0" y="202" text-anchor="middle" class="h m" fill="#ffd84a" style="font-size:19px">LLM</text>
+<text x="1070.0" y="230" text-anchor="middle" class="s">base model, or</text>
+<text x="1070.0" y="251" text-anchor="middle" class="s">fine-tuned weights</text>
+<text x="1070.0" y="272" text-anchor="middle" class="s">(behaviour baked in)</text>
+<rect x="1260" y="170" width="300" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#818cf8" stroke-width="3"/>
+<text x="1410.0" y="202" text-anchor="middle" class="h m" fill="#818cf8" style="font-size:19px">Answer</text>
+<text x="1410.0" y="230" text-anchor="middle" class="s">3 steps + Answer:</text>
+<text x="1410.0" y="251" text-anchor="middle" class="s">"19 January"</text>
+<text x="1410.0" y="272" text-anchor="middle" class="s">[source: N1]</text>
+<line x1="283" y1="235.0" x2="326" y2="235.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="573" y1="235.0" x2="616" y2="235.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="883" y1="235.0" x2="936" y2="235.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="1203" y1="235.0" x2="1256" y2="235.0" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="600.0" y="108" width="300" height="34" rx="8" fill="#0d1330" stroke="#4ade80" stroke-opacity=".7"/>
+<text x="750.0" y="130" text-anchor="middle" class="s m" fill="#4ade80">notice changed → re-embed 1 doc (ms)</text>
+<line x1="750.0" y1="143" x2="750.0" y2="166" stroke="#4ade80" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arm)"/>
+<line x1="1070.0" y1="352" x2="1070.0" y2="304" stroke="#f472b6" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arp)"/>
+<rect x="740.0" y="352" width="660" height="34" rx="8" fill="#0d1330" stroke="#f472b6" stroke-opacity=".7"/>
+<text x="1070.0" y="374" text-anchor="middle" class="s m" fill="#f472b6">offline: train.jsonl (behaviour examples) → fine-tuning job → new weights</text>
+<text x="1070.0" y="404" text-anchor="middle" class="s" style="font-size:13px">re-run + re-eval on every change · never use it to store weekly facts</text>
+<text x="450.0" y="330" text-anchor="middle" class="s" style="font-size:13px">change in seconds, paid per request</text>
+<rect x="40" y="440" width="370" height="290" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#38bdf8" stroke-opacity=".7" stroke-width="2"/>
+<text x="60" y="472" class="h" fill="#38bdf8" style="font-size:19px">1 · Decision framework</text>
+<rect x="423" y="440" width="370" height="290" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#c084fc" stroke-opacity=".7" stroke-width="2"/>
+<text x="443" y="472" class="h" fill="#c084fc" style="font-size:19px">2 · Behaviour vs knowledge</text>
+<rect x="806" y="440" width="370" height="290" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#4ade80" stroke-opacity=".7" stroke-width="2"/>
+<text x="826" y="472" class="h" fill="#4ade80" style="font-size:19px">3 · Freshness</text>
+<rect x="1190" y="440" width="370" height="290" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#ffd84a" stroke-opacity=".7" stroke-width="2"/>
+<text x="1210" y="472" class="h" fill="#ffd84a" style="font-size:19px">4 · Cost (illustrative prices)</text>
+<circle cx="70" cy="501" r="11" fill="#38bdf8" fill-opacity=".9"/>
+<text x="70" y="506" text-anchor="middle" class="s m" fill="#0b1030" style="font-size:13px;font-weight:700">1</text>
+<text x="90" y="506" class="s" style="font-size:14px">Start: prompt + eval set</text>
+<circle cx="70" cy="531" r="11" fill="#4ade80" fill-opacity=".9"/>
+<text x="70" y="536" text-anchor="middle" class="s m" fill="#0b1030" style="font-size:13px;font-weight:700">2</text>
+<text x="90" y="536" class="s" style="font-size:14px">Gap is facts (private, fresh,</text>
+<text x="90" y="566" class="s" style="font-size:14px">  needs a source)? → RAG</text>
+<circle cx="70" cy="591" r="11" fill="#f472b6" fill-opacity=".9"/>
+<text x="70" y="596" text-anchor="middle" class="s m" fill="#0b1030" style="font-size:13px;font-weight:700">3</text>
+<text x="90" y="596" class="s" style="font-size:14px">Behaviour fails, or prompt too</text>
+<text x="90" y="626" class="s" style="font-size:14px">  long at your volume, and 100s</text>
+<text x="90" y="656" class="s" style="font-size:14px">  of good examples? → fine-tune</text>
+<circle cx="70" cy="681" r="11" fill="#ffd84a" fill-opacity=".9"/>
+<text x="70" y="686" text-anchor="middle" class="s m" fill="#0b1030" style="font-size:13px;font-weight:700">4</text>
+<text x="90" y="686" class="s" style="font-size:14px">Often: fine-tune + RAG together</text>
+<text x="60" y="716" class="s" fill="#38bdf8" style="font-size:13px">cheapest, fastest-to-change first</text>
+<text x="443" y="510" class="s m" fill="#ffd84a" style="font-size:14px"></text>
+<text x="573" y="510" class="s m" fill="#ffd84a" style="font-size:14px">changes</text>
+<text x="693" y="510" class="s m" fill="#ffd84a" style="font-size:14px">update</text>
+<text x="443" y="544" class="s m" fill="#e0e7ff" style="font-size:14px">prompting</text>
+<text x="573" y="544" class="s m" fill="#c084fc" style="font-size:14px">behaviour</text>
+<text x="693" y="544" class="s m" fill="#e0e7ff" style="font-size:14px">seconds</text>
+<text x="443" y="578" class="s m" fill="#e0e7ff" style="font-size:14px">RAG</text>
+<text x="573" y="578" class="s m" fill="#4ade80" style="font-size:14px">knowledge</text>
+<text x="693" y="578" class="s m" fill="#e0e7ff" style="font-size:14px">re-index</text>
+<text x="443" y="612" class="s m" fill="#e0e7ff" style="font-size:14px">fine-tuning</text>
+<text x="573" y="612" class="s m" fill="#c084fc" style="font-size:14px">behaviour</text>
+<text x="693" y="612" class="s m" fill="#e0e7ff" style="font-size:14px">retrain</text>
+<text x="443" y="662" class="s" style="font-size:13px">fine-tuning new facts: learned slower,</text>
+<text x="443" y="682" class="s" style="font-size:13px">more hallucination (Gekhman et al. 2024)</text>
+<text x="443" y="702" class="s" style="font-size:13px">RAG &gt; fine-tuning for new knowledge</text>
+<text x="443" y="720" class="s" style="font-size:13px">(Ovadia et al., Microsoft, 2024)</text>
+<text x="826" y="504" class="s m" fill="#e0e7ff" style="font-size:13px">N1: mock test 12 Jan → moved to 19 Jan</text>
+<rect x="826" y="526" width="330" height="56" rx="10" fill="#4ade80" fill-opacity=".14" stroke="#4ade80"/>
+<text x="842" y="550" class="s m" fill="#4ade80" style="font-size:13px">RAG: "19 January" [source: N1]  ✓</text>
+<text x="842" y="570" class="s" style="font-size:13px">re-embed one notice: under 1 ms</text>
+<rect x="826" y="596" width="330" height="56" rx="10" fill="#ef4444" fill-opacity=".14" stroke="#ef4444"/>
+<text x="842" y="620" class="s m" fill="#fca5a5" style="font-size:13px">fine-tuned: "12 January", no source  ✗</text>
+<text x="842" y="640" class="s" style="font-size:13px">stale until the next training job</text>
+<text x="826" y="686" class="s" style="font-size:13px">weekly notices = 52 retrains a year</text>
+<text x="826" y="710" class="s" fill="#4ade80" style="font-size:13px">vs 52 one-doc re-index calls</text>
+<text x="1210" y="500" class="s" style="font-size:13px">300,000 requests/month, 250-token answers</text>
+<text x="1210" y="534" class="s m" style="font-size:12px">large model, 4,200-token prompt</text>
+<rect x="1210" y="542" width="260.0" height="20" fill="#ef4444" fill-opacity=".85"/>
+<text x="1478.0" y="557" class="s m" fill="#ef4444" style="font-size:13px">$3,120</text>
+<text x="1210" y="590" class="s m" style="font-size:12px">large model, 700-token prompt</text>
+<rect x="1210" y="598" width="85.0" height="20" fill="#fb923c" fill-opacity=".85"/>
+<text x="1303.0" y="613" class="s m" fill="#fb923c" style="font-size:13px">$1,020</text>
+<text x="1210" y="646" class="s m" style="font-size:12px">fine-tuned small, 700 tokens</text>
+<rect x="1210" y="654" width="25.5" height="20" fill="#4ade80" fill-opacity=".85"/>
+<text x="1243.5" y="669" class="s m" fill="#4ade80" style="font-size:13px">$306</text>
+<text x="1210" y="702" class="s" style="font-size:13px">+ $12 per training run + 33 h of examples</text>
+<text x="1210" y="720" class="s m" fill="#ffd84a" style="font-size:13px">bill = tokens × requests × price</text>
+<text x="40" y="778" class="h" fill="#e0e7ff">What breaks → why → solution in code</text>
+<rect x="40" y="794" width="1520" height="38" rx="6" fill="#2a2f6a" fill-opacity=".7"/>
+<text x="54" y="819" class="t" fill="#ffd84a" style="font-weight:700">What breaks</text>
+<text x="420" y="819" class="t" fill="#ffd84a" style="font-weight:700">Why</text>
+<text x="860" y="819" class="t" fill="#ffd84a" style="font-weight:700">Solution in code</text>
+<rect x="40" y="836" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="861" class="t" fill="#fca5a5">long chatty answers, wrong format</text>
+<text x="420" y="861" class="t">the model was never told the format</text>
+<text x="860" y="861" class="t m" fill="#4ade80">system prompt + one few-shot example</text>
+<rect x="40" y="878" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="903" class="t" fill="#fca5a5">confident wrong test date</text>
+<text x="420" y="903" class="t">private notices: not in any model's data</text>
+<text x="860" y="903" class="t m" fill="#4ade80">retrieve(question) → context in the prompt</text>
+<rect x="40" y="920" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="945" class="t" fill="#fca5a5">fine-tuned model says old date</text>
+<text x="420" y="945" class="t">weights froze the notice on training day</text>
+<text x="860" y="945" class="t m" fill="#4ade80">RAG: re-embed one notice, answer with source</text>
+<rect x="40" y="962" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="987" class="t" fill="#fca5a5">bill grows with every new rule</text>
+<text x="420" y="987" class="t">4,200 prompt tokens paid on every request</text>
+<text x="860" y="987" class="t m" fill="#4ade80">tokens × requests × price, then decide</text>
+<rect x="40" y="1004" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.85"/>
+<text x="54" y="1029" class="t" fill="#fca5a5">fine-tuning didn't help</text>
+<text x="420" y="1029" class="t">trained facts, or no held-out eval</text>
+<text x="860" y="1029" class="t m" fill="#4ade80">behaviour examples in JSONL, 900 train / 100 eval</text>
+<rect x="40" y="1046" width="1520" height="38" rx="6" fill="#0d1330" fill-opacity="0.55"/>
+<text x="54" y="1071" class="t" fill="#fca5a5">one tool for every problem</text>
+<text x="420" y="1071" class="t">behaviour and knowledge are mixed up</text>
+<text x="860" y="1071" class="t m" fill="#4ade80">choose(need): prompt → RAG → fine-tune</text>
+<text x="1560" y="1146" text-anchor="end" class="s" style="font-size:13px">@DecodeWithVipin1306 · code: prompting_rag_finetuning.py · prices illustrative</text>
+<rect width="1600" height="1160" fill="url(#vig)" pointer-events="none"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozOTI3YTU2ZC1hYzYwLTRmYTAtYmFkNC1lZjc2YmQyZTA1ZGQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEcuRFRy/JyONXVEGrTcLpoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0ZTZkM2ZhMy01NDQ5LTQ3MmEtYTYzNy0wNjI1ZTgyMGEzNmVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNogGtklGZ/QIbMGWQXeMnmyAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggBRrnuHPEjdNYEeg21ccKreXdJfjuHUihXEHMWpIFuRukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGpWvzgxdyvecJqPUpythbgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKGiRfD82LB5PabykKlhuOhyWX1ObNkksjykopRRMOmJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GThBZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM5MjdhNTZkLWFjNjAtNGZhMC1iYWQ0LWVmNzZiZDJlMDVkZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjg1NjM0ZDQ2LTEwNjktNGJmMy05NTRkLTE3ODM5MmIzYzUxZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAFGue4c8SN01gR6DbVxwqt5d0l+O4dSKFcQcxakgW5G6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg8HShju2Zez8tZCbN61lbxfyeZqetkSfhWavQaXHgV8yiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9ZgLYBusf0YIybBcjsBpkgVSIldTFp2DFH90FebeytR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGHICzJNZ2U4ktzy96Q2E0zMaYV5uVO70fWa3T6D3E8SgGb8hWWi6LLdPH+E7Z6vivr9F2PYcIMw531fHaA/xTw=</c2pa:manifest></metadata></svg>
