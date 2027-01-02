@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity=".08"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+<style>.m{font-family:Consolas,'JetBrains Mono','DejaVu Sans Mono',monospace}.h{font-size:22px;font-weight:700}.t{font-size:16px;fill:#e0e7ff}.s{font-size:14px;fill:#c7d2fe}</style></defs>
+<rect width="1600" height="1180" fill="url(#bg)"/><rect width="1600" height="1180" fill="url(#grid)"/>
+<text x="50" y="62" text-anchor="start" class="h" fill="#ffd84a" style="font-size:34px">Running models locally: architecture</text>
+<text x="50" y="92" text-anchor="start" class="s">Gen AI Masterclass · Episode 37 · Rohan runs his fine-tuned 7B model himself: shrink it with quantization, serve it with Ollama (one user) or vLLM (many users)</text>
+<text x="50" y="140" text-anchor="start" class="h" fill="#38bdf8" style="font-size:22px">1 · SHRINK: quantization (S3-S7)</text>
+<rect x="40" y="160" width="250" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="165.0" y="192" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:19px">FP16 weights</text>
+<text x="165.0" y="218" text-anchor="middle" class="s">Llama-2-7B</text>
+<text x="165.0" y="239" text-anchor="middle" class="s">6,738,415,616 x 2 B</text>
+<text x="165.0" y="260" text-anchor="middle" class="s">= 13.5 GB</text>
+<line x1="290" y1="220" x2="350" y2="220" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="350" y="160" width="330" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#a78bfa" stroke-width="3"/>
+<text x="515.0" y="192" text-anchor="middle" class="h m" fill="#a78bfa" style="font-size:19px">Block-wise absmax</text>
+<text x="515.0" y="218" text-anchor="middle" class="s">every 64 weights: own scale</text>
+<text x="515.0" y="239" text-anchor="middle" class="s">q = round(w / scale)</text>
+<text x="515.0" y="260" text-anchor="middle" class="s">outlier hurts ONE block only</text>
+<line x1="680" y1="220" x2="740" y2="220" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="740" y="160" width="270" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="875.0" y="192" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:19px">INT4 + scales</text>
+<text x="875.0" y="218" text-anchor="middle" class="s">4 bits + fp16 scale/block</text>
+<text x="875.0" y="239" text-anchor="middle" class="s">= 4.5 bits per weight</text>
+<text x="875.0" y="260" text-anchor="middle" class="s">7B = 3.8 GB</text>
+<line x1="1010" y1="220" x2="1070" y2="220" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="1070" y="160" width="300" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="1220.0" y="192" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:19px">GGUF file</text>
+<text x="1220.0" y="218" text-anchor="middle" class="s">one file: header + tensors</text>
+<text x="1220.0" y="239" text-anchor="middle" class="s">Q8_0 7.16 · Q4_0 3.79 GB</text>
+<text x="1220.0" y="260" text-anchor="middle" class="s">Q4_K_M 4.08 GB (4.84 bpw)</text>
+<rect x="1390" y="160" width="170" height="120" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#f87171" stroke-width="3"/>
+<text x="1475.0" y="192" text-anchor="middle" class="h m" fill="#f87171" style="font-size:17px">Below 4-bit</text>
+<text x="1475.0" y="218" text-anchor="middle" class="s">quality cliff</text>
+<text x="1475.0" y="239" text-anchor="middle" class="s">toy: 2-bit 74% to 58%</text>
+<text x="50" y="335" text-anchor="start" class="h" fill="#38bdf8" style="font-size:22px">2 · RUN: pick the runtime for the number of users (S8-S11)</text>
+<rect x="40" y="355" width="300" height="110" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="190.0" y="387" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:19px">Rohan&#x27;s app</text>
+<text x="190.0" y="413" text-anchor="middle" class="s">OpenAI-style client</text>
+<text x="190.0" y="434" text-anchor="middle" class="s">base_url = one line</text>
+<line x1="340" y1="385" x2="430" y2="385" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="340" y1="435" x2="430" y2="435" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="430" y="355" width="420" height="110" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="640.0" y="387" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:19px">Ollama / llama.cpp  :11434</text>
+<text x="640.0" y="413" text-anchor="middle" class="s">GGUF Q4_K_M, laptop CPU/GPU, 1-5 users</text>
+<text x="640.0" y="434" text-anchor="middle" class="s">ollama run llama3.2 · /v1 API</text>
+<rect x="430" y="490" width="420" height="110" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#a78bfa" stroke-width="3"/>
+<text x="640.0" y="522" text-anchor="middle" class="h m" fill="#a78bfa" style="font-size:19px">vLLM  :8000/v1</text>
+<text x="640.0" y="548" text-anchor="middle" class="s">HF weights FP16 or AWQ 4-bit, NVIDIA GPU</text>
+<text x="640.0" y="569" text-anchor="middle" class="s">PagedAttention + continuous batching</text>
+<line x1="340" y1="455" x2="430" y2="540" stroke="#818cf8" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="850" y1="410" x2="920" y2="410" stroke="#4ade80" stroke-width="3" marker-end="url(#arm)"/>
+<line x1="850" y1="545" x2="920" y2="545" stroke="#4ade80" stroke-width="3" marker-end="url(#arm)"/>
+<rect x="920" y="355" width="320" height="110" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="1080.0" y="387" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:19px">Laptop</text>
+<text x="1080.0" y="413" text-anchor="middle" class="s">16 GB RAM, ~100 GB/s</text>
+<text x="1080.0" y="434" text-anchor="middle" class="s">7B Q4: about 3.8 GB</text>
+<text x="1080.0" y="455" text-anchor="middle" class="s">at most ~26 tokens/s</text>
+<rect x="920" y="490" width="320" height="110" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="1080.0" y="522" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:19px">One 80 GB GPU</text>
+<text x="1080.0" y="548" text-anchor="middle" class="s">weights 13.5 GB (FP16)</text>
+<text x="1080.0" y="569" text-anchor="middle" class="s">58.5 GB left for KV cache</text>
+<text x="1080.0" y="590" text-anchor="middle" class="s">300 students at once</text>
+<text x="1270" y="395" text-anchor="start" class="s" fill="#ffd84a">tokens/s &lt;= bandwidth / model bytes</text>
+<text x="1270" y="418" text-anchor="start" class="s">(decode reads every weight per token)</text>
+<text x="50" y="650" text-anchor="start" class="h" fill="#38bdf8" style="font-size:22px">3 · WHY vLLM FITS MORE USERS (S9-S10)</text>
+<rect x="40" y="670" width="500" height="250" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="2"/>
+<text x="60" y="700" text-anchor="start" class="h" fill="#4ade80" style="font-size:18px">Memory = parameters x bytes (7B)</text>
+<text x="60" y="747" text-anchor="start" class="t">FP32</text>
+<rect x="130" y="725" width="330" height="30" rx="6" fill="#f87171" fill-opacity=".85"/>
+<text x="470.0" y="747" text-anchor="start" class="t">27.0 GB</text>
+<text x="60" y="792" text-anchor="start" class="t">FP16</text>
+<rect x="130" y="770" width="165" height="30" rx="6" fill="#fb923c" fill-opacity=".85"/>
+<text x="305.0" y="792" text-anchor="start" class="t">13.5 GB</text>
+<text x="60" y="837" text-anchor="start" class="t">INT8</text>
+<rect x="130" y="815" width="82" height="30" rx="6" fill="#38bdf8" fill-opacity=".85"/>
+<text x="221.88888888888889" y="837" text-anchor="start" class="t">6.7 GB</text>
+<text x="60" y="882" text-anchor="start" class="t">INT4</text>
+<rect x="130" y="860" width="42" height="30" rx="6" fill="#4ade80" fill-opacity=".85"/>
+<text x="181.55555555555554" y="882" text-anchor="start" class="t">3.4 GB</text>
+<rect x="560" y="670" width="500" height="250" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#a78bfa" stroke-width="2"/>
+<text x="580" y="700" text-anchor="start" class="h" fill="#a78bfa" style="font-size:18px">KV cache: naive vs paged</text>
+<text x="580" y="730" text-anchor="start" class="t">Naive: reserve 4096 tokens per request = 2.15 GB</text>
+<rect x="580" y="740" width="460" height="26" rx="5" fill="#334155"/><rect x="580" y="740" width="39" height="26" rx="5" fill="#f87171"/>
+<text x="580" y="788" text-anchor="start" class="s" fill="#f87171">only 8.5% holds real tokens (mean 346) -&gt; 27 requests</text>
+<text x="580" y="820" text-anchor="start" class="t">Paged: 16-token blocks via a block table</text>
+<rect x="580" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="599" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="618" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="637" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="656" y="830" width="16" height="26" rx="3" fill="#334155" fill-opacity=".85"/>
+<rect x="675" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="694" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="713" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="732" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="751" y="830" width="16" height="26" rx="3" fill="#334155" fill-opacity=".85"/>
+<rect x="770" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="789" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="808" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="827" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="846" y="830" width="16" height="26" rx="3" fill="#334155" fill-opacity=".85"/>
+<rect x="865" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="884" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="903" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="922" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="941" y="830" width="16" height="26" rx="3" fill="#334155" fill-opacity=".85"/>
+<rect x="960" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="979" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="998" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<rect x="1017" y="830" width="16" height="26" rx="3" fill="#4ade80" fill-opacity=".85"/>
+<text x="580" y="878" text-anchor="start" class="s" fill="#4ade80">98% of held blocks hold real tokens -&gt; 307 requests</text>
+<text x="580" y="903" text-anchor="start" class="s">shared system prompt: 128 blocks -&gt; 32 blocks</text>
+<rect x="1080" y="670" width="480" height="250" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#ffd84a" stroke-width="2"/>
+<text x="1100" y="700" text-anchor="start" class="h" fill="#ffd84a" style="font-size:18px">Batching: 64 requests, 8 slots</text>
+<text x="1100" y="735" text-anchor="start" class="t">Static: waits for the longest</text>
+<rect x="1100" y="745" width="420" height="26" rx="5" fill="#f87171" fill-opacity=".85"/>
+<text x="1110" y="764" text-anchor="start" class="t">2,974 steps · 63% busy</text>
+<text x="1100" y="810" text-anchor="start" class="t">Continuous: refill a slot instantly</text>
+<rect x="1100" y="820" width="282" height="26" rx="5" fill="#4ade80" fill-opacity=".85"/>
+<text x="1110" y="839" text-anchor="start" class="t">1,999 steps · 94% busy</text>
+<text x="1100" y="890" text-anchor="start" class="s" fill="#ffd84a">1.49x faster, same GPU, same model</text>
+<text x="50" y="960" text-anchor="start" class="h" fill="#38bdf8" style="font-size:22px">4 · WHAT BREAKS, WHY, SOLUTION IN CODE</text>
+<rect x="40" y="975" width="1520" height="170" rx="12" fill="#0d1330" fill-opacity=".92" stroke="#6f7cff" stroke-width="2"/>
+<text x="60" y="1000" text-anchor="start" class="h" fill="#ffd84a" style="font-size:15px">WHAT BREAKS</text>
+<text x="560" y="1000" text-anchor="start" class="h" fill="#ffd84a" style="font-size:15px">WHY</text>
+<text x="960" y="1000" text-anchor="start" class="h" fill="#ffd84a" style="font-size:15px">SOLUTION IN CODE</text>
+<text x="60" y="1026" text-anchor="start" class="t" fill="#f87171">7B in FP16 = 13.5 GB, laptop has 16 GB</text>
+<text x="560" y="1026" text-anchor="start" class="t">2 bytes per parameter</text>
+<text x="960" y="1026" text-anchor="start" class="t" fill="#4ade80">INT4 / Q4_K_M GGUF: 3.8-4.1 GB</text>
+<text x="60" y="1050" text-anchor="start" class="t" fill="#f87171">one outlier ruins INT4 (error 99.9%)</text>
+<text x="560" y="1050" text-anchor="start" class="t">a single scale for the whole tensor</text>
+<text x="960" y="1050" text-anchor="start" class="t" fill="#4ade80">block-wise scales: error 11.5%</text>
+<text x="60" y="1074" text-anchor="start" class="t" fill="#f87171">student data goes to a cloud API</text>
+<text x="560" y="1074" text-anchor="start" class="t">base_url points outside</text>
+<text x="960" y="1074" text-anchor="start" class="t" fill="#4ade80">OpenAI(base_url=&#x27;http://localhost:11434/v1&#x27;)</text>
+<text x="60" y="1098" text-anchor="start" class="t" fill="#f87171">27 users fill an 80 GB GPU</text>
+<text x="560" y="1098" text-anchor="start" class="t">reserves max length per request</text>
+<text x="960" y="1098" text-anchor="start" class="t" fill="#4ade80">PagedAttention blocks: 307 users</text>
+<text x="60" y="1122" text-anchor="start" class="t" fill="#f87171">GPU idles while the longest reply finishes</text>
+<text x="560" y="1122" text-anchor="start" class="t">static batching</text>
+<text x="960" y="1122" text-anchor="start" class="t" fill="#4ade80">continuous batching: 63% to 94% busy</text>
+<text x="50" y="1170" text-anchor="start" class="s">Files: run_models_locally.py · run_models_locally.ipynb · this diagram · README.md · @DecodeWithVipin1306</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2ZDE1ODYxOC00OTMwLTQ5ZjgtYTliZS04MDg2NTZiZDA1Y2EAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaI03VuQgovmkszlL1+YuDkoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4ZWEzOTRlMS0yYzBjLTQ1MzUtODM5Mi1jZGU0ODBkNTQ3NzhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNosxvoi60G4mIssrgQBx7HnAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggwASNzbIhRBuQaj2mNMK6JZMTdcjyhEsUcG/01KI/LX+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOxi+/UwYOjnu2Obr4+p9z8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKVa3UqbIM2gNXI51rhOM+dPo3yAR1Cs0VGYYIayjzobZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTq0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZkMTU4NjE4LTQ5MzAtNDlmOC1hOWJlLTgwODY1NmJkMDVjYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU2ZDBkNzAzLTllNTAtNDczYS1hOTg1LWQ4YjlkZTI2ZGNjM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDABI3NsiFEG5BqPaY0wrolkxN1yPKESxRwb/TUoj8tf6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggmY5y5EGBuTuISymu+gnwAdaHdB/hZoAxrR8ceBNbVEeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggcTJFVZTaNV3AUSuqDmk8vZ9m9qvn/vyG1H/QiRIRNmF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEYbxAwVe8DtWDo4xImseTYwN+3NkRDDHVupcjDPnWBaCI+y3Ulg0Ue0tWC+MYyQs5tQTMSZ1wZ+E1glfj3xu80=</c2pa:manifest></metadata></svg>
