@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1230" viewBox="0 0 1600 1230" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1a1240"/><stop offset="1" stop-color="#2a1250"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f7cff" stroke-opacity=".08"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+<marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+<style>.m{font-family:Consolas,'JetBrains Mono','DejaVu Sans Mono',monospace}.h{font-size:22px;font-weight:700}.t{font-size:16px;fill:#e0e7ff}.s{font-size:14px;fill:#c7d2fe}</style></defs>
+<rect width="1600" height="1230" fill="url(#bg)"/><rect width="1600" height="1230" fill="url(#grid)"/>
+<text x="50" y="62" text-anchor="start" class="h" fill="#ffd84a" style="font-size:34px">Knowledge distillation and small models: architecture</text>
+<text x="50" y="92" text-anchor="start" class="s">Gen AI Masterclass · Episode 36 · Rohan needs his 7B doubt-solving model on students' phones: a big frozen teacher teaches a tiny student with soft targets</text>
+<rect x="40" y="215" width="230" height="140" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fb923c" stroke-width="3"/>
+<text x="155.0" y="247" text-anchor="middle" class="h m" fill="#fb923c" style="font-size:19px">Inputs x</text>
+<text x="155.0" y="273" text-anchor="middle" class="s">6,000 unlabeled</text>
+<text x="155.0" y="294" text-anchor="middle" class="s">+ 300 labeled</text>
+<text x="155.0" y="315" text-anchor="middle" class="s">(32 features)</text>
+<rect x="350" y="125" width="430" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#38bdf8" stroke-width="3"/>
+<text x="565.0" y="157" text-anchor="middle" class="h m" fill="#38bdf8" style="font-size:19px">Teacher (frozen)</text>
+<text x="565.0" y="183" text-anchor="middle" class="s">32 → 256 → 256 → 8</text>
+<text x="565.0" y="204" text-anchor="middle" class="s">76,296 params · no gradients</text>
+<text x="565.0" y="225" text-anchor="middle" class="s">logits z_t</text>
+<rect x="350" y="320" width="430" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#a78bfa" stroke-width="3"/>
+<text x="565.0" y="352" text-anchor="middle" class="h m" fill="#a78bfa" style="font-size:19px">Student (trained)</text>
+<text x="565.0" y="378" text-anchor="middle" class="s">32 → 16 → 8</text>
+<text x="565.0" y="399" text-anchor="middle" class="s">664 params · 115× smaller</text>
+<text x="565.0" y="420" text-anchor="middle" class="s">logits z_s</text>
+<rect x="860" y="125" width="260" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#fde047" stroke-width="3"/>
+<text x="990.0" y="157" text-anchor="middle" class="h m" fill="#fde047" style="font-size:19px">Soft targets</text>
+<text x="990.0" y="183" text-anchor="middle" class="s">p_t = softmax(z_t / T)</text>
+<text x="990.0" y="204" text-anchor="middle" class="s">T = 4: small probs visible</text>
+<text x="990.0" y="225" text-anchor="middle" class="s">dog .39 · fox .34 · wolf .13</text>
+<rect x="860" y="320" width="260" height="130" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#a78bfa" stroke-width="3"/>
+<text x="990.0" y="352" text-anchor="middle" class="h m" fill="#a78bfa" style="font-size:19px">Student probs</text>
+<text x="990.0" y="378" text-anchor="middle" class="s">p_s = softmax(z_s / T)</text>
+<text x="990.0" y="399" text-anchor="middle" class="s">and softmax(z_s) for</text>
+<text x="990.0" y="420" text-anchor="middle" class="s">the hard label (T = 1)</text>
+<rect x="1190" y="185" width="370" height="190" rx="16" fill="#0d1330" fill-opacity=".92" stroke="#4ade80" stroke-width="3"/>
+<text x="1375.0" y="217" text-anchor="middle" class="h m" fill="#4ade80" style="font-size:19px">Distillation loss</text>
+<text x="1375.0" y="243" text-anchor="middle" class="s">α·CE(z_s, y)</text>
+<text x="1375.0" y="264" text-anchor="middle" class="s">+ (1 − α)·T²·KL(p_t ‖ p_s)</text>
+<text x="1375.0" y="285" text-anchor="middle" class="s">α = 0.1 · T = 4</text>
+<text x="1375.0" y="306" text-anchor="middle" class="s">T² keeps the soft gradient alive</text>
+<path d="M270 260 L350 200" stroke="#818cf8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<path d="M270 310 L350 370" stroke="#818cf8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<path d="M780 190 L860 190" stroke="#818cf8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<path d="M780 385 L860 385" stroke="#818cf8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<path d="M1120 190 L1190 250" stroke="#818cf8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<path d="M1120 385 L1190 320" stroke="#818cf8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<path d="M155 355 L155 480 L1375 480 L1375 375" stroke="#fb923c" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+<text x="200" y="500" text-anchor="start" class="s" fill="#fb923c">y: true labels, only for the 300 labeled inputs</text>
+<path d="M1190 350 C1150 520 700 520 600 455" stroke="#f87171" stroke-width="3" fill="none" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="700" y="528" text-anchor="start" class="s" fill="#f87171">gradient flows into the student only (teacher stays frozen)</text>
+<rect x="40" y="580" width="520" height="300" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#4ade80" stroke-opacity=".7" stroke-width="2"/>
+<text x="60" y="614" text-anchor="start" class="h m" fill="#4ade80" style="font-size:19px">Test accuracy (toy, mean of 3 seeds)</text>
+<text x="60" y="639" text-anchor="start" class="s">Teacher 76,296 params</text>
+<rect x="300" y="625" width="201.5" height="22" rx="5" fill="#38bdf8"/>
+<text x="507.47999999999996" y="642" text-anchor="start" class="s" fill="#fff">87.6%</text>
+<text x="60" y="680" text-anchor="start" class="s">C soft targets + 6,000 unlabeled</text>
+<rect x="300" y="666" width="194.6" height="22" rx="5" fill="#4ade80"/>
+<text x="500.58" y="683" text-anchor="start" class="s" fill="#fff">84.6%</text>
+<text x="60" y="721" text-anchor="start" class="s">D teacher answers only (black-box)</text>
+<rect x="300" y="707" width="190.7" height="22" rx="5" fill="#86efac"/>
+<text x="496.67" y="724" text-anchor="start" class="s" fill="#fff">82.9%</text>
+<text x="60" y="762" text-anchor="start" class="s">E true labels on 6,300 (costly)</text>
+<rect x="300" y="748" width="190.0" height="22" rx="5" fill="#9ca3af"/>
+<text x="495.98" y="765" text-anchor="start" class="s" fill="#fff">82.6%</text>
+<text x="60" y="803" text-anchor="start" class="s">B soft targets, same 300</text>
+<rect x="300" y="789" width="177.1" height="22" rx="5" fill="#a3e635"/>
+<text x="483.1" y="806" text-anchor="start" class="s" fill="#fff">77.0%</text>
+<text x="60" y="844" text-anchor="start" class="s">A hard labels, 300 (problem)</text>
+<rect x="300" y="830" width="156.9" height="22" rx="5" fill="#f87171"/>
+<text x="462.86" y="847" text-anchor="start" class="s" fill="#fff">68.2%</text>
+<text x="60" y="865" text-anchor="start" class="s" fill="#ffd84a">student = 664 params: 115× smaller, within 3 points of the teacher</text>
+<rect x="590" y="580" width="430" height="300" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#a78bfa" stroke-opacity=".7" stroke-width="2"/>
+<text x="610" y="614" text-anchor="start" class="h m" fill="#a78bfa" style="font-size:19px">Student size + temperature</text>
+<text x="610" y="630" text-anchor="start" class="s m">hidden  params  hard   distilled</text>
+<text x="610" y="658" text-anchor="start" class="s m" fill="#e0e7ff">   4      172    56.9%    72.3%</text>
+<text x="610" y="684" text-anchor="start" class="s m" fill="#e0e7ff">   8      336    60.3%    82.0%</text>
+<text x="610" y="710" text-anchor="start" class="s m" fill="#e0e7ff">  16      664    67.5%    84.3%</text>
+<text x="610" y="736" text-anchor="start" class="s m" fill="#e0e7ff">  32    1,320    70.8%    87.5%</text>
+<text x="610" y="762" text-anchor="start" class="s m" fill="#e0e7ff">  64    2,632    70.5%    88.2%</text>
+<text x="610" y="805" text-anchor="start" class="s m" fill="#fde047">temperature (hidden 16):</text>
+<text x="610" y="830" text-anchor="start" class="s m" fill="#e0e7ff" style="font-size:13px">T=1 84.5 · T=2 85.3 · T=4 84.3 · T=8 83.4</text>
+<text x="610" y="858" text-anchor="start" class="s m" fill="#f87171">teacher mistakes inherited: 71.7% vs 7.8%</text>
+<rect x="1050" y="580" width="510" height="300" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#fb923c" stroke-opacity=".7" stroke-width="2"/>
+<text x="1070" y="614" text-anchor="start" class="h m" fill="#fb923c" style="font-size:19px">On-device: does it fit?</text>
+<text x="1070" y="868" text-anchor="start" class="s" style="font-size:13px">assumed phone: 4 GB free RAM, 50 GB/s bandwidth</text>
+<text x="1070" y="630" text-anchor="start" class="s m">model         weights   fits   tokens/s ceiling</text>
+<text x="1070" y="660" text-anchor="start" class="s m" fill="#e0e7ff">7B  16-bit   14.0 GB    no       3.6</text>
+<text x="1070" y="688" text-anchor="start" class="s m" fill="#e0e7ff">7B  4-bit     3.5 GB    yes     14.3</text>
+<text x="1070" y="716" text-anchor="start" class="s m" fill="#e0e7ff">3.8B 16-bit   7.6 GB    no       6.6</text>
+<text x="1070" y="744" text-anchor="start" class="s m" fill="#e0e7ff">3.8B 4-bit    1.9 GB    yes     26.3</text>
+<text x="1070" y="772" text-anchor="start" class="s m" fill="#e0e7ff">1B  4-bit     0.5 GB    yes      100</text>
+<text x="1070" y="812" text-anchor="start" class="s m" fill="#fde047">weights GB = params × bits / 8</text>
+<text x="1070" y="836" text-anchor="start" class="s" style="font-size:13px">tokens/s ≤ bandwidth / weights GB (decode reads all weights)</text>
+<rect x="40" y="915" width="1520" height="130" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#38bdf8" stroke-opacity=".7" stroke-width="2"/>
+<text x="60" y="949" text-anchor="start" class="h m" fill="#38bdf8" style="font-size:19px">Three kinds of distillation</text>
+<text x="60" y="975" text-anchor="start" class="h m" fill="#e0e7ff" style="font-size:17px">1 · Logit (soft targets)</text>
+<text x="60" y="1003" text-anchor="start" class="s" style="font-size:13px">needs teacher weights + SAME tokenizer · what we ran: C</text>
+<text x="560" y="975" text-anchor="start" class="h m" fill="#e0e7ff" style="font-size:17px">2 · Black-box (answers only)</text>
+<text x="560" y="1003" text-anchor="start" class="s" style="font-size:13px">only the teacher's text/labels, like an API · D: 82.9% · check the terms</text>
+<text x="1060" y="975" text-anchor="start" class="h m" fill="#e0e7ff" style="font-size:17px">3 · Layer (DistilBERT)</text>
+<text x="1060" y="1003" text-anchor="start" class="s" style="font-size:13px">every 2nd teacher layer as the start · 110M→66M · 40% smaller · 97% kept</text>
+<rect x="40" y="1070" width="1520" height="145" rx="16" fill="#0d1330" fill-opacity=".85" stroke="#f87171" stroke-opacity=".7" stroke-width="2"/>
+<text x="60" y="1104" text-anchor="start" class="h m" fill="#f87171" style="font-size:19px">What breaks → why → solution in code</text>
+<text x="60" y="1132" text-anchor="start" class="s" fill="#fca5a5" style="font-size:13px">7B fp16 on a phone: 14 GB, 3.6 tok/s</text>
+<text x="540" y="1132" text-anchor="start" class="s" style="font-size:13px">weights don't fit, decode is memory-bound</text>
+<text x="1000" y="1132" text-anchor="start" class="s" fill="#86efac" style="font-size:13px">smaller student: weights_gb(3.8e9, 4) = 1.9 GB</text>
+<text x="60" y="1158" text-anchor="start" class="s" fill="#fca5a5" style="font-size:13px">hard labels only: 68.2%</text>
+<text x="540" y="1158" text-anchor="start" class="s" style="font-size:13px">one-hot throws the teacher's 'dog ≈ fox' away</text>
+<text x="1000" y="1158" text-anchor="start" class="s" fill="#86efac" style="font-size:13px">distill_grad(): soft targets, 77.0% on the same 300</text>
+<text x="60" y="1184" text-anchor="start" class="s" fill="#fca5a5" style="font-size:13px">soft term vanishes at high T</text>
+<text x="540" y="1184" text-anchor="start" class="s" style="font-size:13px">gradient shrinks as 1/T²</text>
+<text x="1000" y="1184" text-anchor="start" class="s" fill="#86efac" style="font-size:13px">multiply the soft loss by T²: 1.30 instead of 0.08</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2ZDVlZGQyNy0zYWQzLTRlYTgtYTY2OS1iY2FkZDhkZjlmNmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMYkSTRtZ5hwnra1zuhqc0oAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphYTMxMzU0Yy1iZjQ5LTQ2YjAtYmRmOS1hNjFiZmI5NzUxNjNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYA4ycE1H98QaPxocDWM3NQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggRxA0OySudCYc+l8Rv1KYuN+9zNR0MfiihUgZFpihxWmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBgaxcWjX/UEpocVhiJTGgsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFInOf+ls+JzwP1B/Z5AqmuAxcdw4uCAT49iP2ZbpMD+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTNeZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZkNWVkZDI3LTNhZDMtNGVhOC1hNjY5LWJjYWRkOGRmOWY2ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYzMTE0OTUxLWE0ZTktNGNjMS04ZGIxLTgyYjZlNWI2YzRkOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBHEDQ7JK50Jhz6XxG/Upi4373M1HQx+KKFSBkWmKHFaaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggq+Wm/qk58LK0YH5HNyiRLlF+5aSYy43pSC8g6MbxFzaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggmfwC0IZxk5fJuiyYyDNWiORenK4DVDL7j1D4IVxe2Eh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAJHHSIWRLUMYVKbUQShRTVZ5nDh/o2MxFCJxzfA3ftRAjxQvYc3e2jaJOsrrODmVK63kjU4NqY+ZJooRgPMvJI=</c2pa:manifest></metadata></svg>
